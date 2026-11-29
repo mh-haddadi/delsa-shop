@@ -32,7 +32,7 @@ function show(p, all) {
     <div class="grid gap-8 md:grid-cols-2 md:gap-12">
 
       <div
-        class="grid h-72 place-items-center rounded-[2rem] bg-[#FFF1C9] text-[8rem] md:h-[28rem] md:text-[12rem]"
+        class="grid h-72 place-items-center rounded-[2rem] bg-[#f1f1f1] text-[8rem] md:h-[28rem] md:text-[12rem]"
         aria-label="تصویر محصول"
       >
         🛍️

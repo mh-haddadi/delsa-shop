@@ -1,4 +1,3 @@
-
 /* ===== Shared by every page ===== */
 
 // اطلاعات عمومی
@@ -128,8 +127,7 @@ const card = p => `
   <a href="product.html?id=${p.id}" class="block">
 
     <div
-      class="grid h-36 place-items-center overflow-hidden text-6xl md:h-64 md:text-7xl"
-      style="background:${p.bg || '#FFF1C9'}"
+      class="grid h-36 place-items-center overflow-hidden bg-white text-6xl md:h-64 md:text-7xl"
       aria-hidden="true"
     >
       ${

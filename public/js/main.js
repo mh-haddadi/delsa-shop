@@ -1,4 +1,3 @@
-
 /* ===== Landing Page Scripts ===== */
 
 (() => {
@@ -103,14 +102,14 @@
 
           const article = document.createElement('article');
 
-          article.className = 'card overflow-hidden rounded-[1.25rem] p-3';
+          article.className = 'card flex w-56 shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] p-3 md:w-64';
 
           /* Product Image */
 
           const imageBox = document.createElement('div');
 
           imageBox.className =
-            'mb-3 grid h-36 place-items-center overflow-hidden rounded-xl bg-[var(--bg)]';
+            'relative mb-3 grid h-36 shrink-0 place-items-center overflow-hidden rounded-xl bg-[var(--bg)] md:h-56';
 
           if (product.image) {
 
@@ -119,9 +118,7 @@
             img.src = product.image;
             img.alt = product.name;
 
-            img.style.width = '100%';
-            img.style.height = '100%';
-            img.style.objectFit = 'contain';
+            img.className = 'absolute inset-0 h-full w-full object-contain p-2';
 
             img.addEventListener('error', () => {
               imageBox.textContent = 'بدون تصویر';
@@ -149,7 +146,7 @@
           const price = document.createElement('p');
 
           price.className =
-            'mt-3 font-bold text-[var(--red)]';
+            'mt-3 mb-3 font-bold text-[var(--red)]';
 
           price.textContent =
             Number(product.price).toLocaleString('fa-IR') +
@@ -165,7 +162,7 @@
             button = document.createElement('button');
 
             button.className =
-              'btn sun mt-3 w-full !py-2 text-sm';
+              'btn sun mt-auto w-full !py-2 text-sm';
 
             button.textContent = 'افزودن به سبد';
 
@@ -176,7 +173,7 @@
             button = document.createElement('p');
 
             button.className =
-              'mt-3 text-center text-sm text-[var(--muted)]';
+              'mt-auto text-center text-sm text-[var(--muted)]';
 
             button.textContent = 'ناموجود';
           }

@@ -123,12 +123,12 @@ const Cart = {
 /* ===== Product Card ===== */
 
 const card = p => `
-<article class="card overflow-hidden rounded-[1.5rem] ${p.stock ? '' : 'opacity-70'}">
+<article class="card w-56 shrink-0 overflow-hidden rounded-[1.5rem] ${p.stock ? '' : 'opacity-70'}">
 
   <a href="product.html?id=${p.id}" class="block">
 
     <div
-      class="grid h-36 place-items-center overflow-hidden text-6xl md:h-44 md:text-7xl"
+      class="grid h-36 place-items-center overflow-hidden text-6xl md:h-64 md:text-7xl"
       style="background:${p.bg || '#FFF1C9'}"
       aria-hidden="true"
     >

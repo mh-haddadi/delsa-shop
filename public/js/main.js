@@ -119,8 +119,9 @@
             img.src = product.image;
             img.alt = product.name;
 
-            img.className =
-              'h-full w-full object-contain';
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'contain';
 
             img.addEventListener('error', () => {
               imageBox.textContent = 'بدون تصویر';

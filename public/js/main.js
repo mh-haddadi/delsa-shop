@@ -109,7 +109,7 @@
           const imageBox = document.createElement('div');
 
           imageBox.className =
-            'relative mb-3 grid h-36 shrink-0 place-items-center overflow-hidden rounded-xl bg-[var(--bg)] md:h-56';
+            'relative mb-3 grid h-36 shrink-0 place-items-center overflow-hidden rounded-xl bg-white md:h-56';
 
           if (product.image) {
 

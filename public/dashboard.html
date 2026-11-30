@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>پیشخوان مدیریت | دلسا شاپ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- فایل CSS تولیدشده توسط Tailwind -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- استایل اختصاصی داشبورد -->
+  <link rel="stylesheet" href="../css/admin.css">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('admin-theme');
+      document.documentElement.dataset.theme = savedTheme || 'light';
+    } catch (error) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+</head>
+
+<body class="admin-body">
+
+  <!-- لایه تیره پشت منوی موبایل -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- سایدبار -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="profile">
+      <!-- تصویر موقت لوگو -->
+      <div class="profile-image">
+        <img
+          src="../Img/Logo-removebg-preview.png"
+          alt="لوگوی دلسا شاپ"
+        >
+      </div>
+
+      <h2>سلام، مدیر فروشگاه</h2>
+      <p>پنل مدیریت فروشگاه</p>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <nav class="sidebar-nav">
+
+      <a href="#dashboard" class="nav-link active">
+        <span class="nav-icon">⌂</span>
+        <span>پیشخوان</span>
+      </a>
+
+      <a href="#products" class="nav-link">
+        <span class="nav-icon">▣</span>
+        <span>محصولات</span>
+      </a>
+
+      <a href="#categories" class="nav-link">
+        <span class="nav-icon">▦</span>
+        <span>دسته‌بندی‌ها</span>
+      </a>
+
+      <a href="#orders" class="nav-link">
+        <span class="nav-icon">🛒</span>
+        <span>سفارش‌ها</span>
+      </a>
+
+      <a href="#customers" class="nav-link">
+        <span class="nav-icon">♙</span>
+        <span>مشتریان</span>
+      </a>
+
+      <a href="#settings" class="nav-link">
+        <span class="nav-icon">⚙</span>
+        <span>تنظیمات</span>
+      </a>
+
+    </nav>
+
+    <a href="#" class="logout-link">
+      <span>↪</span>
+      خروج از حساب کاربری
+    </a>
+
+  </aside>
+
+
+  <!-- محتوای اصلی -->
+  <main class="main-content" id="dashboard">
+
+    <!-- هدر -->
+    <header class="topbar">
+
+      <button class="mobile-menu-btn" id="menuBtn"
+        aria-label="باز کردن منو">
+        ☰
+      </button>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="orderSearch"
+          placeholder="جستجو در سفارش‌ها..."
+        >
+      </div>
+
+      <div class="topbar-actions">
+
+        <button class="icon-button notification-btn"
+          aria-label="اعلان‌ها">
+          ♧
+          <span class="notification-badge">۳</span>
+        </button>
+
+        <div class="current-date" id="currentDate"></div>
+
+        <button class="theme-toggle" id="themeBtn"
+          aria-label="تغییر حالت روشن و تیره">
+          <span class="sun-icon">☀</span>
+          <span class="theme-switch"></span>
+          <span class="moon-icon">☾</span>
+        </button>
+
+      </div>
+    </header>
+
+
+    <!-- عنوان صفحه -->
+    <section class="page-heading">
+      <div>
+        <h1>پیشخوان</h1>
+        <p>خلاصه‌ای از عملکرد فروشگاه شما در یک نگاه</p>
+      </div>
+    </section>
+
+
+    <!-- کارت‌های آماری -->
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-icon red-icon">↗</div>
+        <div class="stat-info">
+          <p>فروش امروز</p>
+          <h2>۲۵٬۸۷۰٬۰۰۰</h2>
+          <span class="stat-positive">↑ ۱۲٪ نسبت به دیروز</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon pink-icon">🛒</div>
+        <div class="stat-info">
+          <p>سفارش‌های امروز</p>
+          <h2>۴۸</h2>
+          <span class="stat-positive">↑ ۸٪ نسبت به دیروز</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon yellow-icon">▣</div>
+        <div class="stat-info">
+          <p>محصولات</p>
+          <h2>۱۲۵</h2>
+          <span class="stat-note">★ محصول جدید</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon warning-icon">!</div>
+        <div class="stat-info">
+          <p>موجودی کم</p>
+          <h2>۷</h2>
+          <span class="stat-warning">● نیاز به بررسی</span>
+        </div>
+      </article>
+
+    </section>
+
+
+    <!-- نمودار فروش -->
+    <section class="dashboard-card chart-card">
+
+      <div class="section-heading">
+        <h2>نمودار فروش</h2>
+
+        <select aria-label="بازه نمودار">
+          <option>۷ روز گذشته</option>
+          <option>۳۰ روز گذشته</option>
+          <option>امسال</option>
+        </select>
+      </div>
+
+      <div class="chart-container">
+        <svg viewBox="0 0 900 230"
+          preserveAspectRatio="none"
+          class="sales-chart">
+
+          <defs>
+            <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e32636" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#e32636" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <g class="chart-grid">
+            <line x1="0" y1="30" x2="900" y2="30"/>
+            <line x1="0" y1="85" x2="900" y2="85"/>
+            <line x1="0" y1="140" x2="900" y2="140"/>
+            <line x1="0" y1="195" x2="900" y2="195"/>
+          </g>
+
+          <path
+            d="M0 160 C80 145 100 130 150 125
+               S270 55 300 75
+               S420 130 450 115
+               S570 55 600 70
+               S720 30 750 55
+               S850 100 900 85
+               L900 195 L0 195 Z"
+            fill="url(#chartFill)"
+          />
+
+          <path
+            d="M0 160 C80 145 100 130 150 125
+               S270 55 300 75
+               S420 130 450 115
+               S570 55 600 70
+               S720 30 750 55
+               S850 100 900 85"
+            class="chart-line"
+          />
+
+          <g class="chart-points">
+            <circle cx="0" cy="160" r="5"/>
+            <circle cx="150" cy="125" r="5"/>
+            <circle cx="300" cy="75" r="5"/>
+            <circle cx="450" cy="115" r="5"/>
+            <circle cx="600" cy="70" r="5"/>
+            <circle cx="750" cy="55" r="5"/>
+            <circle cx="900" cy="85" r="5"/>
+          </g>
+
+        </svg>
+
+        <div class="chart-labels">
+          <span>شنبه</span>
+          <span>یکشنبه</span>
+          <span>دوشنبه</span>
+          <span>سه‌شنبه</span>
+          <span>چهارشنبه</span>
+          <span>پنجشنبه</span>
+          <span>جمعه</span>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- سفارش‌های اخیر -->
+    <section class="dashboard-card orders-card" id="orders">
+
+      <div class="section-heading">
+        <h2>آخرین سفارش‌ها</h2>
+        <a href="#orders">مشاهده همه ←</a>
+      </div>
+
+      <div class="table-wrapper">
+
+        <table class="orders-table" id="ordersTable">
+
+          <thead>
+            <tr>
+              <th>شماره سفارش</th>
+              <th>نام مشتری</th>
+              <th>مبلغ کل</th>
+              <th>وضعیت</th>
+              <th>تاریخ سفارش</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>#1001</td>
+              <td>مریم احمدی</td>
+              <td>۳۵۰٬۰۰۰ تومان</td>
+              <td><span class="status pending">در حال پردازش</span></td>
+              <td>۲۷ اردیبهشت ۱۴۰۵</td>
+            </tr>
+
+            <tr>
+              <td>#1000</td>
+              <td>علی رضایی</td>
+              <td>۱۹۵٬۰۰۰ تومان</td>
+              <td><span class="status delivered">تحویل شده</span></td>
+              <td>۲۶ اردیبهشت ۱۴۰۵</td>
+            </tr>
+
+            <tr>
+              <td>#999</td>
+              <td>زهرا محمدی</td>
+              <td>۵۲۰٬۰۰۰ تومان</td>
+              <td><span class="status pending">در حال پردازش</span></td>
+              <td>۲۵ اردیبهشت ۱۴۰۵</td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <p class="empty-message" id="emptyMessage" hidden>
+          سفارشی با این مشخصات پیدا نشد.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,6 +1,5 @@
-
-const id = Number(new URLSearchParams(location.search).get('id'));
-const box = document.getElementById('box');
+const id = Number(new URLSearchParams(location.search).get("id"));
+const box = document.getElementById("box");
 
 const notFound = () => {
   box.innerHTML = `
@@ -12,15 +11,15 @@ const notFound = () => {
 };
 
 function show(p, all) {
-  document.title = p.name + ' | دلسا شاپ';
+  document.title = p.name + " | دلسا شاپ";
 
-  const cat = (CATS.find(c => c[0] === p.category) || [])[1] || '';
+  const cat = (CATS.find((c) => c[0] === p.category) || [])[1] || "";
 
   const stock = !p.stock
-    ? 'ناموجود'
+    ? "ناموجود"
     : p.stock <= 10
       ? `فقط ${fa(p.stock)} عدد مانده`
-      : 'موجود در انبار';
+      : "موجود در انبار";
 
   box.innerHTML = `
     <nav class="mb-6 text-sm text-[var(--muted)]">
@@ -32,11 +31,18 @@ function show(p, all) {
     <div class="grid gap-8 md:grid-cols-2 md:gap-12">
 
       <div
-        class="grid h-72 place-items-center rounded-[2rem] bg-[#f1f1f1] text-[8rem] md:h-[28rem] md:text-[12rem]"
-        aria-label="تصویر محصول"
-      >
-        🛍️
-      </div>
+  class="grid h-72 place-items-center overflow-hidden rounded-[2rem] bg-white md:h-[28rem]"
+>
+  ${
+    p.image
+      ? `<img
+          src="${esc(p.image)}"
+          alt="${esc(p.name)}"
+          class="grid h-72 place-items-center overflow-hidden rounded-[2rem] bg-white md:h-[28rem]"
+        >`
+      : `<span class="text-8xl">🛍️</span>`
+  }
+</div>
 
       <div class="flex flex-col">
 
@@ -49,15 +55,17 @@ function show(p, all) {
           <span class="text-base font-medium text-[var(--muted)]">تومان</span>
         </p>
 
-        <p class="mt-2 text-sm font-bold ${p.stock ? 'text-[#2BB3A6]' : 'text-[var(--red)]'}">
+        <p class="mt-2 text-sm font-bold ${p.stock ? "text-[#2BB3A6]" : "text-[var(--red)]"}">
           ${stock}
         </p>
 
         <p class="mt-5 max-w-md leading-8 text-[var(--muted)]">
-          ${esc(p.description || 'توضیحاتی برای این محصول ثبت نشده است.')}
+          ${esc(p.description || "توضیحاتی برای این محصول ثبت نشده است.")}
         </p>
 
-        ${p.stock ? `
+        ${
+          p.stock
+            ? `
           <div class="mt-8 flex flex-wrap items-center gap-3">
 
             <div class="step" role="group" aria-label="تعداد">
@@ -71,7 +79,9 @@ function show(p, all) {
             </button>
 
           </div>
-        ` : ''}
+        `
+            : ""
+        }
 
       </div>
     </div>
@@ -81,10 +91,10 @@ function show(p, all) {
 
       <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         ${all
-          .filter(x => x.category === p.category && x.id !== p.id)
+          .filter((x) => x.category === p.category && x.id !== p.id)
           .slice(0, 4)
           .map(card)
-          .join('')}
+          .join("")}
       </div>
     </section>
   `;
@@ -92,26 +102,25 @@ function show(p, all) {
   if (!p.stock) return;
 
   let q = 1;
-  const out = document.getElementById('qty');
+  const out = document.getElementById("qty");
 
-  const set = n => {
+  const set = (n) => {
     q = Math.min(p.stock, Math.max(1, n));
     out.textContent = fa(q);
   };
 
-  document.getElementById('plus').onclick = () => set(q + 1);
-  document.getElementById('minus').onclick = () => set(q - 1);
+  document.getElementById("plus").onclick = () => set(q + 1);
+  document.getElementById("minus").onclick = () => set(q - 1);
 
-  document.getElementById('add').onclick = e => {
+  document.getElementById("add").onclick = (e) => {
     Cart.add(p.id, q);
-    e.target.textContent = 'به سبد اضافه شد';
+    e.target.textContent = "به سبد اضافه شد";
 
     setTimeout(() => {
-      e.target.textContent = 'افزودن به سبد';
+      e.target.textContent = "افزودن به سبد";
     }, 1200);
   };
 }
-
 
 // دریافت اطلاعات محصول و محصولات مشابه
 async function loadProduct() {
@@ -123,18 +132,18 @@ async function loadProduct() {
   try {
     const [productResponse, productsResponse] = await Promise.all([
       fetch(`/api/products/${id}`),
-      fetch('/api/products')
+      fetch("/api/products"),
     ]);
 
     if (!productResponse.ok || !productsResponse.ok) {
-      throw new Error('خطا در دریافت اطلاعات محصولات');
+      throw new Error("خطا در دریافت اطلاعات محصولات");
     }
 
     const productResult = await productResponse.json();
     const productsResult = await productsResponse.json();
 
     if (!productResult.success || !productsResult.success) {
-      throw new Error('دریافت اطلاعات ناموفق بود');
+      throw new Error("دریافت اطلاعات ناموفق بود");
     }
 
     const product = productResult.data;
@@ -146,7 +155,6 @@ async function loadProduct() {
     }
 
     show(product, allProducts);
-
   } catch (error) {
     console.error(error);
     notFound();

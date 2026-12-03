@@ -9,4 +9,10 @@ router.get('/', productController.getProducts);
 // دریافت یک محصول با شناسه
 router.get('/:id', productController.getProductById);
 
+// ثبت محصول جدید
+router.post('/', productController.createProduct);
+
+// ویرایش محصول
+router.put('/:id', productController.updateProduct);
+
 module.exports = router;

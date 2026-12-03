@@ -87,9 +87,49 @@ const createProduct = async (product) => {
   return result.insertId;
 };
 
+// ویرایش اطلاعات محصول
+const updateProduct = async (id, product) => {
+  const {
+    category_id,
+    name,
+    slug,
+    description,
+    price,
+    stock,
+    image
+  } = product;
+
+  const [result] = await db.query(
+    `
+      UPDATE products
+      SET
+        category_id = ?,
+        name = ?,
+        slug = ?,
+        description = ?,
+        price = ?,
+        stock = ?,
+        image = ?
+      WHERE id = ? AND is_active = TRUE
+    `,
+    [
+      category_id,
+      name,
+      slug,
+      description,
+      price,
+      stock,
+      image,
+      id
+    ]
+  );
+
+  return result.affectedRows;
+};
 
 module.exports = {
   getActiveProducts,
   getProductById,
-  createProduct
+  createProduct,
+  updateProduct
 };

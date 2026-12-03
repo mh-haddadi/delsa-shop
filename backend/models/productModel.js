@@ -47,7 +47,49 @@ const getProductById = async (id) => {
   return products[0] || null;
 };
 
+
+// ثبت محصول جدید
+const createProduct = async (product) => {
+  const {
+    category_id,
+    name,
+    slug,
+    description,
+    price,
+    stock,
+    image
+  } = product;
+
+  const [result] = await db.query(
+    `
+      INSERT INTO products (
+        category_id,
+        name,
+        slug,
+        description,
+        price,
+        stock,
+        image
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `,
+    [
+      category_id,
+      name,
+      slug,
+      description,
+      price,
+      stock,
+      image
+    ]
+  );
+
+  return result.insertId;
+};
+
+
 module.exports = {
   getActiveProducts,
-  getProductById
+  getProductById,
+  createProduct
 };

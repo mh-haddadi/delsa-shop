@@ -93,3 +93,93 @@ searchInput.addEventListener('input', () => {
 
   emptyMessage.hidden = visibleRows !== 0;
 });
+
+// =========================
+// 5. دریافت محصولات از API
+// =========================
+
+const productsTableBody = document.getElementById('productsTableBody');
+const productsCount = document.getElementById('productsCount');
+const productsEmptyMessage = document.getElementById('productsEmptyMessage');
+
+// نام فارسی دسته‌بندی‌ها
+const categoryNames = {
+  disposable: 'لوازم یکبارمصرف',
+  birthday: 'تم تولد',
+  kitchen: 'لوازم آشپزخانه',
+  hygiene: 'لوازم بهداشتی'
+};
+
+// فرمت اعداد به فارسی
+const formatNumber = number => {
+  return new Intl.NumberFormat('fa-IR').format(number);
+};
+
+// دریافت و نمایش محصولات
+async function loadProducts() {
+  try {
+    const response = await fetch('/api/products');
+
+    if (!response.ok) {
+      throw new Error('دریافت محصولات ناموفق بود');
+    }
+
+    const result = await response.json();
+
+    if (!result.success || !Array.isArray(result.data)) {
+      throw new Error('اطلاعات دریافتی معتبر نیست');
+    }
+
+    const products = result.data;
+
+    // پاک کردن محتوای قبلی جدول
+    productsTableBody.innerHTML = '';
+
+    // نمایش تعداد محصولات
+    productsCount.textContent =
+      `${formatNumber(products.length)} محصول`;
+
+    // اگر محصولی وجود نداشت
+    if (products.length === 0) {
+      productsEmptyMessage.hidden = false;
+      return;
+    }
+
+    productsEmptyMessage.hidden = true;
+
+    // ساخت ردیف‌های جدول
+    products.forEach(product => {
+      const row = document.createElement('tr');
+
+      const values = [
+        formatNumber(product.id),
+        product.name,
+        categoryNames[product.category] || product.category,
+        `${formatNumber(product.price)} تومان`,
+        formatNumber(product.stock)
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      productsTableBody.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error('Load products error:', error);
+
+    productsCount.textContent = 'خطا در دریافت اطلاعات';
+
+    productsTableBody.innerHTML = `
+      <tr>
+        <td colspan="5">بارگذاری محصولات ناموفق بود.</td>
+      </tr>
+    `;
+  }
+}
+
+// اجرای تابع هنگام بارگذاری صفحه
+loadProducts();

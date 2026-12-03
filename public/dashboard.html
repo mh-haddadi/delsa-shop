@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../css/style.css">
 
   <!-- استایل اختصاصی داشبورد -->
-  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="css/admin.css">
 
   <script>
     try {
@@ -39,7 +39,7 @@
       <!-- تصویر موقت لوگو -->
       <div class="profile-image">
         <img
-          src="../Img/Logo-removebg-preview.png"
+          src="Img/Logo-removebg-preview.png"
           alt="لوگوی دلسا شاپ"
         >
       </div>
@@ -262,6 +262,42 @@
 
     </section>
 
+    <!-- محصولات فروشگاه -->
+<section class="dashboard-card products-card" id="products">
+
+  <div class="section-heading">
+    <h2>مدیریت محصولات</h2>
+    <span id="productsCount">در حال دریافت...</span>
+  </div>
+
+  <div class="table-wrapper">
+
+    <table class="orders-table" id="productsTable">
+
+      <thead>
+        <tr>
+          <th>شناسه</th>
+          <th>نام محصول</th>
+          <th>دسته‌بندی</th>
+          <th>قیمت</th>
+          <th>موجودی</th>
+        </tr>
+      </thead>
+
+      <tbody id="productsTableBody">
+        <tr>
+          <td colspan="5">در حال دریافت محصولات...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p class="empty-message" id="productsEmptyMessage" hidden>
+      محصولی برای نمایش وجود ندارد.
+    </p>
+
+  </div>
+</section>
 
     <!-- سفارش‌های اخیر -->
     <section class="dashboard-card orders-card" id="orders">
@@ -323,6 +359,6 @@
 
   </main>
 
-  <script src="../js/admin.js"></script>
+  <script src="js/admin.js"></script>
 </body>
 </html>

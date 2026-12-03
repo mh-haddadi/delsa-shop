@@ -238,3 +238,89 @@ productsTableBody.addEventListener('click', async (event) => {
     alert(error.message || 'خطا در حذف محصول');
   }
 });
+
+
+// =========================
+// 7. دریافت اطلاعات و باز کردن فرم ویرایش
+// =========================
+
+// دسترسی به عناصر Modal
+const editProductModal = document.getElementById('editProductModal');
+const editProductForm = document.getElementById('editProductForm');
+
+// دسترسی به فیلدهای فرم
+const editName = document.getElementById('editName');
+const editSlug = document.getElementById('editSlug');
+const editCategory = document.getElementById('editCategory');
+const editPrice = document.getElementById('editPrice');
+const editStock = document.getElementById('editStock');
+const editDescription = document.getElementById('editDescription');
+const editImage = document.getElementById('editImage');
+
+// شناسه محصولی که در حال ویرایش آن هستیم
+let editingProductId = null;
+
+
+// کلیک روی دکمه‌های جدول محصولات
+productsTableBody.addEventListener('click', async (event) => {
+
+  const editButton = event.target.closest('.edit-product-btn');
+
+  if (!editButton) return;
+
+  const productId = editButton.dataset.editId;
+
+  try {
+
+    // دریافت اطلاعات محصول از Backend
+    const response = await fetch(`/api/products/${productId}`);
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.data) {
+      throw new Error(result.message || 'دریافت اطلاعات محصول ناموفق بود');
+    }
+
+    const product = result.data;
+
+    // ذخیره شناسه محصول برای مرحله ثبت تغییرات
+    editingProductId = product.id;
+
+    // قرار دادن اطلاعات محصول در فیلدهای فرم
+    editName.value = product.name;
+    editSlug.value = product.slug;
+    editCategory.value = product.category_id;
+    editPrice.value = product.price;
+    editStock.value = product.stock;
+    editDescription.value = product.description ?? '';
+    editImage.value = product.image ?? '';
+
+    // نمایش Modal
+    editProductModal.classList.remove('hidden');
+    editProductModal.classList.add('flex');
+
+  } catch (error) {
+
+    console.error('Edit product error:', error);
+    alert(error.message || 'خطا در دریافت اطلاعات محصول');
+
+  }
+
+});
+
+
+// بستن Modal
+function closeEditModal() {
+  editProductModal.classList.add('hidden');
+  editProductModal.classList.remove('flex');
+
+  editingProductId = null;
+}
+
+// دکمه ضربدر
+document.getElementById('closeEditModal')
+  .addEventListener('click', closeEditModal);
+
+// دکمه انصراف
+document.getElementById('cancelEditModal')
+  .addEventListener('click', closeEditModal);

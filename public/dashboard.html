@@ -361,5 +361,86 @@
   </main>
 
   <script src="js/admin.js"></script>
+
+<!-- Edit Product Modal -->
+<div id="editProductModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4">
+
+  <div class="w-full max-w-xl rounded-xl bg-white p-6 shadow-xl">
+
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-xl font-bold">ویرایش محصول</h2>
+
+      <button
+        type="button"
+        id="closeEditModal"
+        class="text-gray-500 hover:text-red-500"
+      >
+        &times;
+      </button>
+    </div>
+
+    <form id="editProductForm" class="space-y-4">
+
+      <div>
+        <label for="editName" class="mb-1 block">نام محصول</label>
+        <input type="text" id="editName" class="w-full rounded-lg border p-2" required>
+      </div>
+
+      <div>
+        <label for="editSlug" class="mb-1 block">Slug</label>
+        <input type="text" id="editSlug" class="w-full rounded-lg border p-2" required>
+      </div>
+
+      <div>
+        <label for="editCategory" class="mb-1 block">دسته‌بندی</label>
+        <select id="editCategory" class="w-full rounded-lg border p-2" required>
+          <option value="1">یکبارمصرف</option>
+          <option value="2">تم تولد</option>
+          <option value="3">آشپزخانه</option>
+          <option value="4">لوازم بهداشتی</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="editPrice" class="mb-1 block">قیمت</label>
+        <input type="number" id="editPrice" min="1" class="w-full rounded-lg border p-2" required>
+      </div>
+
+      <div>
+        <label for="editStock" class="mb-1 block">موجودی</label>
+        <input type="number" id="editStock" min="0" class="w-full rounded-lg border p-2" required>
+      </div>
+
+      <div>
+        <label for="editDescription" class="mb-1 block">توضیحات</label>
+        <textarea id="editDescription" class="w-full rounded-lg border p-2"></textarea>
+      </div>
+
+      <div>
+        <label for="editImage" class="mb-1 block">آدرس تصویر</label>
+        <input type="text" id="editImage" class="w-full rounded-lg border p-2">
+      </div>
+
+      <div class="flex justify-end gap-3 pt-4">
+        <button
+          type="button"
+          id="cancelEditModal"
+          class="rounded-lg bg-gray-200 px-4 py-2"
+        >
+          انصراف
+        </button>
+
+        <button
+          type="submit"
+          class="rounded-lg bg-blue-600 px-4 py-2 text-white"
+        >
+          ذخیره تغییرات
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
 </body>
 </html>

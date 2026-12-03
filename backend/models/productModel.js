@@ -30,6 +30,7 @@ const getProductById = async (id) => {
       SELECT
         p.id,
         p.name,
+        p.slug,
         p.description,
         p.price,
         p.stock,

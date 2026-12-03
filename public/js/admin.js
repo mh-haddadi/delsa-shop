@@ -148,25 +148,44 @@ async function loadProducts() {
     productsEmptyMessage.hidden = true;
 
     // ساخت ردیف‌های جدول
-    products.forEach(product => {
-      const row = document.createElement('tr');
+products.forEach(product => {
+  const row = document.createElement('tr');
 
-      const values = [
-        formatNumber(product.id),
-        product.name,
-        categoryNames[product.category] || product.category,
-        `${formatNumber(product.price)} تومان`,
-        formatNumber(product.stock)
-      ];
+  const values = [
+    formatNumber(product.id),
+    product.name,
+    categoryNames[product.category] || product.category,
+    `${formatNumber(product.price)} تومان`,
+    formatNumber(product.stock)
+  ];
 
-      values.forEach(value => {
-        const cell = document.createElement('td');
-        cell.textContent = value;
-        row.appendChild(cell);
-      });
+  values.forEach(value => {
+    const cell = document.createElement('td');
+    cell.textContent = value;
+    row.appendChild(cell);
+  });
 
-      productsTableBody.appendChild(row);
-    });
+  // ساخت ستون عملیات
+  const actionsCell = document.createElement('td');
+
+  const editButton = document.createElement('button');
+  editButton.type = 'button';
+  editButton.textContent = 'ویرایش';
+  editButton.className = 'product-action-btn edit-product-btn';
+  editButton.dataset.editId = product.id;
+
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'حذف';
+  deleteButton.className = 'product-action-btn delete-product-btn';
+  deleteButton.dataset.deleteId = product.id;
+
+  actionsCell.append(editButton, deleteButton);
+
+  row.appendChild(actionsCell);
+
+  productsTableBody.appendChild(row);
+});
 
   } catch (error) {
     console.error('Load products error:', error);
@@ -175,7 +194,7 @@ async function loadProducts() {
 
     productsTableBody.innerHTML = `
       <tr>
-        <td colspan="5">بارگذاری محصولات ناموفق بود.</td>
+        <td colspan="6">بارگذاری محصولات ناموفق بود.</td>
       </tr>
     `;
   }
@@ -183,3 +202,39 @@ async function loadProducts() {
 
 // اجرای تابع هنگام بارگذاری صفحه
 loadProducts();
+
+// =========================
+// 6. حذف محصول
+// =========================
+
+productsTableBody.addEventListener('click', async (event) => {
+  const deleteButton = event.target.closest('.delete-product-btn');
+
+  if (!deleteButton) return;
+
+  const productId = deleteButton.dataset.deleteId;
+
+  const confirmed = confirm('آیا از حذف این محصول مطمئن هستی؟');
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(`/api/products/${productId}`, {
+      method: 'DELETE'
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'حذف محصول ناموفق بود');
+    }
+
+    alert('محصول با موفقیت حذف شد');
+
+    loadProducts();
+
+  } catch (error) {
+    console.error('Delete product error:', error);
+    alert(error.message || 'خطا در حذف محصول');
+  }
+});

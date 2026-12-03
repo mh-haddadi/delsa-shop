@@ -127,9 +127,26 @@ const updateProduct = async (id, product) => {
   return result.affectedRows;
 };
 
+
+// حذف محصول (غیرفعال‌سازی)
+const deleteProduct = async (id) => {
+  const [result] = await db.query(
+    `
+      UPDATE products
+      SET is_active = FALSE
+      WHERE id = ? AND is_active = TRUE
+    `,
+    [id]
+  );
+
+  return result.affectedRows;
+};
+
+
 module.exports = {
   getActiveProducts,
   getProductById,
   createProduct,
-  updateProduct
+  updateProduct,
+  deleteProduct
 };

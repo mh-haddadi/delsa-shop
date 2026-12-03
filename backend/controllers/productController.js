@@ -202,9 +202,48 @@ const updateProduct = async (req, res) => {
   }
 };
 
+// حذف محصول (غیرفعال‌سازی)
+const deleteProduct = async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    // بررسی معتبر بودن شناسه
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'شناسه محصول معتبر نیست'
+      });
+    }
+
+    const affectedRows = await productModel.deleteProduct(id);
+
+    // اگر محصولی برای حذف پیدا نشد
+    if (affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: 'محصول موردنظر پیدا نشد'
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'محصول با موفقیت حذف شد'
+    });
+
+  } catch (error) {
+    console.error('Delete product error:', error);
+
+    res.status(500).json({
+      success: false,
+      message: 'خطا در حذف محصول'
+    });
+  }
+};
+
 module.exports = {
   getProducts,
   getProductById,
   createProduct,
-  updateProduct
+  updateProduct,
+  deleteProduct
 };

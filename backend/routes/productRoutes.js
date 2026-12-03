@@ -15,4 +15,7 @@ router.post('/', productController.createProduct);
 // ویرایش محصول
 router.put('/:id', productController.updateProduct);
 
+// حذف محصول
+router.delete('/:id', productController.deleteProduct);
+
 module.exports = router;

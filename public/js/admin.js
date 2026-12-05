@@ -269,6 +269,7 @@ productsTableBody.addEventListener('click', async (event) => {
   if (!editButton) return;
 
   const productId = editButton.dataset.editId;
+  console.log('Product ID:', productId);
 
   try {
 
@@ -276,8 +277,11 @@ productsTableBody.addEventListener('click', async (event) => {
     const response = await fetch(`/api/products/${productId}`);
 
     const result = await response.json();
+    console.log('API Response:', response.status, result);
 
     if (!response.ok || !result.success || !result.data) {
+      console.log('Product data:', result.data);
+      console.log('Modal before:', editProductModal.className);
       throw new Error(result.message || 'دریافت اطلاعات محصول ناموفق بود');
     }
 
@@ -298,6 +302,8 @@ productsTableBody.addEventListener('click', async (event) => {
     // نمایش Modal
     editProductModal.classList.remove('hidden');
     editProductModal.classList.add('flex');
+
+    console.log('Modal after:', editProductModal.className);
 
   } catch (error) {
 
@@ -324,3 +330,52 @@ document.getElementById('closeEditModal')
 // دکمه انصراف
 document.getElementById('cancelEditModal')
   .addEventListener('click', closeEditModal);
+
+
+// =========================
+// 8. ثبت تغییرات محصول
+// =========================
+
+editProductForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  // بررسی اینکه محصولی برای ویرایش انتخاب شده باشد
+  if (!editingProductId) return;
+
+  // دریافت اطلاعات از فرم
+  const updatedProduct = {
+    name: editName.value.trim(),
+    slug: editSlug.value.trim(),
+    category_id: Number(editCategory.value),
+    price: Number(editPrice.value),
+    stock: Number(editStock.value),
+    description: editDescription.value.trim(),
+    image: editImage.value.trim()
+  };
+
+  try {
+    const response = await fetch(`/api/products/${editingProductId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(updatedProduct)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'ویرایش محصول ناموفق بود');
+    }
+
+    alert('محصول با موفقیت ویرایش شد');
+
+    // بستن پنجره و دریافت مجدد محصولات
+    closeEditModal();
+    loadProducts();
+
+  } catch (error) {
+    console.error('Update product error:', error);
+    alert(error.message || 'خطا در ویرایش محصول');
+  }
+});

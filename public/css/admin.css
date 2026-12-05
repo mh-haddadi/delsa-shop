@@ -707,3 +707,71 @@ a {
   height: 100%;
   object-fit: contain;
 }
+
+/* پنجره ویرایش محصول */
+#editProductModal > div {
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#editProductModal .mb-6 {
+  margin-bottom: 12px;
+}
+
+#editProductForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#editProductForm > div {
+  margin-top: 0;
+}
+
+#editProductForm textarea {
+  min-height: 65px;
+}
+
+#editProductForm > div:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  #editProductForm {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* دکمه‌های عملیات محصولات */
+.product-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 65px;
+  padding: 6px 12px;
+  margin-left: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.edit-product-btn {
+  color: #fff;
+  background: #2563eb;
+}
+
+.edit-product-btn:hover {
+  background: #1d4ed8;
+}
+
+.delete-product-btn {
+  color: #fff;
+  background: #dc2626;
+}
+
+.delete-product-btn:hover {
+  background: #b91c1c;
+}

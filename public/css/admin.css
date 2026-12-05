@@ -708,38 +708,207 @@ a {
   object-fit: contain;
 }
 
-/* پنجره ویرایش محصول */
+
+/* =========================
+   پنجره ویرایش محصول
+========================= */
+
+/* بدنه پنجره */
 #editProductModal > div {
+  width: 100%;
+  max-width: 600px;
   max-height: 88vh;
   overflow-y: auto;
-  padding: 20px;
+  padding: 26px;
+
+  background: var(--surface);
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+  border-radius: 20px;
+
+  box-shadow: 0 20px 60px rgba(43, 10, 16, 0.18);
 }
 
+/* سربرگ پنجره */
 #editProductModal .mb-6 {
-  margin-bottom: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
 }
 
+/* عنوان پنجره */
+#editProductModal h2 {
+  color: var(--wine);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* دکمه بستن */
+#closeEditModal {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--muted);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: 25px;
+  transition: .2s;
+}
+
+#closeEditModal:hover {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* چیدمان فرم */
 #editProductForm {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 #editProductForm > div {
   margin-top: 0;
+  min-width: 0;
 }
 
+/* عنوان فیلدها */
+#editProductForm label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ورودی‌ها و انتخاب دسته‌بندی */
+#editProductForm input,
+#editProductForm select,
 #editProductForm textarea {
-  min-height: 65px;
+  width: 100%;
+  padding: 11px 13px;
+
+  color: var(--ink);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
 }
 
+/* حالت انتخاب فیلد */
+#editProductForm input:focus,
+#editProductForm select:focus,
+#editProductForm textarea:focus {
+  border-color: #b51c75;
+  box-shadow: 0 0 0 3px rgba(181, 28, 117, .10);
+}
+
+/* فیلد توضیحات */
+#editProductForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* بخش دکمه‌ها */
 #editProductForm > div:last-child {
   grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+
+  padding-top: 12px;
 }
 
+/* دکمه انصراف */
+#cancelEditModal {
+  padding: 10px 22px;
+
+  color: var(--muted);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: .2s;
+}
+
+#cancelEditModal:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+/* دکمه ذخیره تغییرات */
+#editProductForm button[type="submit"] {
+  padding: 10px 25px;
+
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    #c51d3a,
+    #8f162d
+  );
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  box-shadow: 0 5px 14px rgba(143, 22, 45, 0.22);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* هاور دکمه ذخیره */
+#editProductForm button[type="submit"]:hover {
+  background: linear-gradient(
+    135deg,
+    #a81732,
+    #701023
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(143, 22, 45, 0.30);
+}
+
+/* هنگام کلیک */
+#editProductForm button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(143, 22, 45, 0.20);
+}
+
+/* نمایش موبایل */
 @media (max-width: 600px) {
+  #editProductModal > div {
+    padding: 20px;
+  }
+
   #editProductForm {
     grid-template-columns: 1fr;
+  }
+
+  #editProductForm > div:last-child {
+    grid-column: auto;
   }
 }
 
@@ -748,30 +917,136 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 65px;
-  padding: 6px 12px;
+  gap: 7px;
+
+  min-width: 88px;
+  padding: 8px 13px;
   margin-left: 8px;
+
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 9px;
+
   font-size: 12px;
   font-weight: 700;
-  transition: .2s;
+
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s,
+              transform .2s;
 }
 
+/* اندازه آیکون‌ها */
+.product-action-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ویرایش */
 .edit-product-btn {
-  color: #fff;
-  background: #2563eb;
+  color: #8f1d35;
+  background: #fce8ec;
+  border-color: #f4d0d8;
 }
 
 .edit-product-btn:hover {
-  background: #1d4ed8;
+  color: #fff;
+  background: #8f1d35;
+  border-color: #8f1d35;
+  transform: translateY(-2px);
 }
 
+/* حذف */
 .delete-product-btn {
-  color: #fff;
-  background: #dc2626;
+  color: #c62828;
+  background: #fdebec;
+  border-color: #f5d0d0;
 }
 
 .delete-product-btn:hover {
-  background: #b91c1c;
+  color: #fff;
+  background: #c62828;
+  border-color: #c62828;
+  transform: translateY(-2px);
+}
+
+/* هنگام کلیک */
+.product-action-btn:active {
+  transform: translateY(0);
+}
+
+
+
+/* عنوان و دکمه مدیریت محصولات */
+.products-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+/* دکمه افزودن محصول */
+.add-product-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    110deg,
+    #f01717,
+    #750e0e
+  );
+
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(229, 29, 104, 0.25);
+
+  transition: all 0.3s ease;
+}
+
+/* آیکون + */
+.add-product-btn i {
+  font-size: 18px;
+}
+
+/* افکت هاور */
+.add-product-btn:hover {
+  background: linear-gradient(
+    110deg,
+    #f01717c2,
+    #750e0ebe
+  );
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(229, 29, 104, 0.35);
+}
+
+/* هنگام کلیک */
+.add-product-btn:active {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(229, 29, 104, 0.2);
+}
+
+/* فوکوس برای دسترسی بهتر با کیبورد */
+.add-product-btn:focus-visible {
+  outline: 3px solid rgba(229, 29, 104, 0.3);
+  outline-offset: 4px;
 }

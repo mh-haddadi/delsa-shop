@@ -1050,3 +1050,225 @@ a {
   outline: 3px solid rgba(229, 29, 104, 0.3);
   outline-offset: 4px;
 }
+
+
+
+
+/* =========================
+   پنجره‌های افزودن و ویرایش محصول
+========================= */
+
+/* بدنه پنجره */
+#editProductModal > div,
+#addProductModal > div {
+  width: 100%;
+  max-width: 600px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px;
+
+  background: var(--surface);
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+  border-radius: 20px;
+
+  box-shadow: 0 20px 60px rgba(43, 10, 16, 0.18);
+}
+
+/* سربرگ پنجره */
+#editProductModal .mb-6,
+#addProductModal .mb-6 {
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* عنوان پنجره */
+#editProductModal h2,
+#addProductModal h2 {
+  color: var(--wine);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* دکمه بستن */
+#closeEditModal,
+#closeAddModal {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--muted);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: 25px;
+  transition: .2s;
+}
+
+#closeEditModal:hover,
+#closeAddModal:hover {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* چیدمان فرم */
+#editProductForm,
+#addProductForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#editProductForm > div,
+#addProductForm > div {
+  margin-top: 0;
+  min-width: 0;
+}
+
+/* عنوان فیلدها */
+#editProductForm label,
+#addProductForm label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ورودی‌ها و انتخاب دسته‌بندی */
+#editProductForm input,
+#editProductForm select,
+#editProductForm textarea,
+#addProductForm input,
+#addProductForm select,
+#addProductForm textarea {
+  width: 100%;
+  padding: 11px 13px;
+
+  color: var(--ink);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+/* حالت انتخاب فیلد */
+#editProductForm input:focus,
+#editProductForm select:focus,
+#editProductForm textarea:focus,
+#addProductForm input:focus,
+#addProductForm select:focus,
+#addProductForm textarea:focus {
+  border-color: #b51c75;
+  box-shadow: 0 0 0 3px rgba(181, 28, 117, .10);
+}
+
+/* فیلد توضیحات */
+#editProductForm textarea,
+#addProductForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* بخش دکمه‌ها */
+#editProductForm > div:last-child,
+#addProductForm > div:last-child {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+
+  padding-top: 12px;
+}
+
+/* دکمه انصراف */
+#cancelEditModal,
+#cancelAddModal {
+  padding: 10px 22px;
+
+  color: var(--muted);
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: .2s;
+}
+
+#cancelEditModal:hover,
+#cancelAddModal:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+/* دکمه ثبت و ذخیره */
+#editProductForm button[type="submit"],
+#addProductForm button[type="submit"] {
+  padding: 10px 25px;
+
+  color: #fff;
+  background: linear-gradient(135deg, #c51d3a, #8f162d);
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  box-shadow: 0 5px 14px rgba(143, 22, 45, 0.22);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* هاور دکمه ثبت و ذخیره */
+#editProductForm button[type="submit"]:hover,
+#addProductForm button[type="submit"]:hover {
+  background: linear-gradient(135deg, #a81732, #701023);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(143, 22, 45, 0.30);
+}
+
+/* هنگام کلیک */
+#editProductForm button[type="submit"]:active,
+#addProductForm button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(143, 22, 45, 0.20);
+}
+
+/* نمایش موبایل */
+@media (max-width: 600px) {
+  #editProductModal > div,
+  #addProductModal > div {
+    padding: 20px;
+  }
+
+  #editProductForm,
+  #addProductForm {
+    grid-template-columns: 1fr;
+  }
+
+  #editProductForm > div:last-child,
+  #addProductForm > div:last-child {
+    grid-column: auto;
+  }
+}

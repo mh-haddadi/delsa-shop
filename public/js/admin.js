@@ -393,3 +393,101 @@ editProductForm.addEventListener('submit', async (event) => {
     alert(error.message || 'خطا در ویرایش محصول');
   }
 });
+
+// =========================
+// 9. باز و بسته کردن فرم افزودن محصول
+// =========================
+
+// دسترسی به عناصر
+const addProductBtn = document.getElementById('addProductBtn');
+const addProductModal = document.getElementById('addProductModal');
+
+const closeAddModalBtn = document.getElementById('closeAddModal');
+const cancelAddModalBtn = document.getElementById('cancelAddModal');
+
+// باز کردن پنجره
+function openAddModal() {
+  addProductModal.classList.remove('hidden');
+  addProductModal.classList.add('flex');
+}
+
+// بستن پنجره
+function closeAddModal() {
+  addProductModal.classList.add('hidden');
+  addProductModal.classList.remove('flex');
+}
+
+// رویدادهای دکمه‌ها
+addProductBtn.addEventListener('click', openAddModal);
+
+closeAddModalBtn.addEventListener('click', closeAddModal);
+
+cancelAddModalBtn.addEventListener('click', closeAddModal);
+
+
+
+
+// =========================
+// 9. ثبت محصول جدید
+// =========================
+
+// دسترسی به فرم افزودن محصول
+const addProductForm = document.getElementById('addProductForm');
+
+// دسترسی به فیلدهای فرم
+const addName = document.getElementById('addName');
+const addSlug = document.getElementById('addSlug');
+const addCategory = document.getElementById('addCategory');
+const addPrice = document.getElementById('addPrice');
+const addStock = document.getElementById('addStock');
+const addDescription = document.getElementById('addDescription');
+const addImage = document.getElementById('addImage');
+
+// هنگام ثبت فرم
+addProductForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  // جمع‌آوری اطلاعات محصول
+  const newProduct = {
+    name: addName.value.trim(),
+    slug: addSlug.value.trim(),
+    category_id: Number(addCategory.value),
+    price: Number(addPrice.value),
+    stock: Number(addStock.value),
+    description: addDescription.value.trim(),
+    image: addImage.value.trim()
+  };
+
+  try {
+    // ارسال اطلاعات به Backend
+    const response = await fetch('/api/products', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(newProduct)
+    });
+
+    const result = await response.json();
+
+    // بررسی نتیجه درخواست
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'ثبت محصول ناموفق بود');
+    }
+
+    alert('محصول با موفقیت ثبت شد');
+
+    // پاک کردن فرم
+    addProductForm.reset();
+
+    // بستن پنجره
+    closeAddModal();
+
+    // دریافت مجدد محصولات
+    loadProducts();
+
+  } catch (error) {
+    console.error('Create product error:', error);
+    alert(error.message || 'خطا در ثبت محصول');
+  }
+});

@@ -451,6 +451,130 @@
     </form>
   </div>
 </div>
+
+
+<!-- Add Product Modal -->
+<div id="addProductModal"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4">
+
+  <div class="w-full max-w-xl rounded-xl bg-white p-6 shadow-xl">
+
+    <!-- سربرگ پنجره -->
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-xl font-bold">افزودن محصول جدید</h2>
+
+      <button
+        type="button"
+        id="closeAddModal"
+        class="text-gray-500 hover:text-red-500"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- فرم افزودن محصول -->
+    <form id="addProductForm" class="space-y-4">
+
+      <div>
+        <label for="addName" class="mb-1 block">نام محصول</label>
+        <input
+          type="text"
+          id="addName"
+          class="w-full rounded-lg border p-2"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="addSlug" class="mb-1 block">Slug</label>
+        <input
+          type="text"
+          id="addSlug"
+          class="w-full rounded-lg border p-2"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="addCategory" class="mb-1 block">دسته‌بندی</label>
+        <select
+          id="addCategory"
+          class="w-full rounded-lg border p-2"
+          required
+        >
+          <option value="1">یکبارمصرف</option>
+          <option value="2">تم تولد</option>
+          <option value="3">آشپزخانه</option>
+          <option value="4">لوازم بهداشتی</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="addPrice" class="mb-1 block">قیمت (تومان)</label>
+        <input
+          type="number"
+          id="addPrice"
+          min="1"
+          step="1"
+          class="w-full rounded-lg border p-2"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="addStock" class="mb-1 block">موجودی</label>
+        <input
+          type="number"
+          id="addStock"
+          min="0"
+          step="1"
+          class="w-full rounded-lg border p-2"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="addDescription" class="mb-1 block">توضیحات</label>
+        <textarea
+          id="addDescription"
+          class="w-full rounded-lg border p-2"
+        ></textarea>
+      </div>
+
+      <div>
+        <label for="addImage" class="mb-1 block">آدرس تصویر</label>
+        <input
+          type="text"
+          id="addImage"
+          class="w-full rounded-lg border p-2"
+        >
+      </div>
+
+      <!-- دکمه‌ها -->
+      <div class="flex justify-end gap-3 pt-4">
+
+        <button
+          type="button"
+          id="cancelAddModal"
+          class="rounded-lg bg-gray-200 px-4 py-2"
+        >
+          انصراف
+        </button>
+
+        <button
+          type="submit"
+          class="rounded-lg px-4 py-2 text-white"
+        >
+          ثبت محصول
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
   <script src="js/admin.js"></script>
 </body>
 </html>

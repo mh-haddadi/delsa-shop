@@ -43,7 +43,34 @@ CREATE TABLE users (
   UNIQUE KEY uq_users_phone (phone)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 3) محصولات
+-- 3) آدرس‌های کاربران
+CREATE TABLE user_addresses (
+  id INT NOT NULL AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  title VARCHAR(50) NOT NULL,
+  province VARCHAR(100) NOT NULL,
+  city VARCHAR(100) NOT NULL,
+  address_line TEXT NOT NULL,
+  postal_code VARCHAR(20) NOT NULL,
+  is_default BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP,
+
+  PRIMARY KEY (id),
+
+  KEY idx_user_addresses_user_id (user_id),
+
+  CONSTRAINT fk_user_addresses_user
+    FOREIGN KEY (user_id)
+    REFERENCES users (id)
+    ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+-- 4) محصولات
 CREATE TABLE products (
   id INT NOT NULL AUTO_INCREMENT,
   category_id INT NOT NULL,
@@ -64,7 +91,7 @@ CREATE TABLE products (
   CONSTRAINT chk_products_stock CHECK (stock >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4) سفارش‌ها
+-- 5) سفارش‌ها
 CREATE TABLE orders (
   id INT NOT NULL AUTO_INCREMENT,
   user_id INT NOT NULL,
@@ -79,7 +106,7 @@ CREATE TABLE orders (
   CONSTRAINT chk_orders_total_price CHECK (total_price > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 5) اقلام سفارش
+-- 6) اقلام سفارش
 CREATE TABLE order_items (
   id INT NOT NULL AUTO_INCREMENT,
   order_id INT NOT NULL,

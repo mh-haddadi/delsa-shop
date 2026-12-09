@@ -3,6 +3,7 @@ const express = require('express');
 const path = require('path');
 const db = require('./backend/config/db');
 const productRoutes = require('./backend/routes/productRoutes');
+const authRoutes = require('./backend/routes/authRoutes');
 
 const app = express();
 app.use(express.json());

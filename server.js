@@ -1,11 +1,13 @@
 require('dotenv').config();
 const express = require('express');
 const path = require('path');
+const cookieParser = require('cookie-parser');
 const db = require('./backend/config/db');
 const productRoutes = require('./backend/routes/productRoutes');
 const authRoutes = require('./backend/routes/authRoutes');
 
 const app = express();
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/products', productRoutes);

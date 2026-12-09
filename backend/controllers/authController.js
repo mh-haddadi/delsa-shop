@@ -85,11 +85,6 @@ const register = async (req, res) => {
 
 // ورود کاربر
 const login = async (req, res) => {
-  console.log({
-  body: req.body,
-  phoneType: typeof req.body?.phone,
-  passwordType: typeof req.body?.password
-});
   try {
     const { phone, password } = req.body;
 

@@ -6,5 +6,7 @@ const router = express.Router();
 
 // ثبت‌نام کاربر
 router.post('/register', authController.register);
+//ورود کاربر
+router.post('/login', authController.login);
 
 module.exports = router;

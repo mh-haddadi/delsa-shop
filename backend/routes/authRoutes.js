@@ -8,5 +8,7 @@ const router = express.Router();
 router.post('/register', authController.register);
 //ورود کاربر
 router.post('/login', authController.login);
+// خروج کاربر
+router.post('/logout', authController.logout);
 
 module.exports = router;

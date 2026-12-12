@@ -165,7 +165,23 @@ const login = async (req, res) => {
   }
 };
 
+// خروج کاربر
+const logout = (req, res) => {
+  // پاک کردن کوکی توکن
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: 'با موفقیت از حساب کاربری خارج شدید.',
+  });
+};
+
 module.exports = {
   register,
   login,
+  logout
 };

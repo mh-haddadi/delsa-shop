@@ -180,8 +180,36 @@ const logout = (req, res) => {
   });
 };
 
+// بررسی وضعیت ورود کاربر
+const me = async (req, res) => {
+  try {
+    const user = await authModel.getUserById(req.user.id);
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'کاربر پیدا نشد.'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      user
+    });
+
+  } catch (error) {
+    console.error('Get user error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'خطا در دریافت اطلاعات کاربر.'
+    });
+  }
+};
+
 module.exports = {
   register,
   login,
-  logout
+  logout,
+  me
 };

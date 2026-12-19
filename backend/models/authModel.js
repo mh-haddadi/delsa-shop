@@ -26,7 +26,18 @@ const createUser = async (user) => {
   return result.insertId;
 };
 
+// پیدا کردن کاربر با شناسه
+const getUserById = async (id) => {
+  const [users] = await db.query(
+    'SELECT id, name, phone, role FROM users WHERE id = ?',
+    [id]
+  );
+
+  return users[0] || null;
+};
+
 module.exports = {
   getUserByPhone,
-  createUser
+  createUser,
+  getUserById
 };

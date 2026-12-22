@@ -202,7 +202,7 @@ const brand = size => `
   <img
     src="./Img/Logo-removebg-preview.png"
     alt="لوگوی دلسا شاپ"
-    class="${size} object-contain shrink-0 scale-120"
+    class="${size} object-contain shrink-0 scale-125 ml-1"
   >
   <span class="d text-xl md:text-2xl">دلسا شاپ</span>
 </a>

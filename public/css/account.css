@@ -860,49 +860,16 @@ body.account-body {
   }
 }
 
-/* =========================================
-   اصلاح Navbar در حالت روشن
-========================================= */
 
-:root[data-theme="light"] .account-body #top > header {
-  background: var(--account-surface) !important;
-  border-color: var(--account-line) !important;
-  color: var(--account-ink);
-  box-shadow: 0 4px 18px rgba(100, 20, 30, .06);
-}
-
-:root[data-theme="light"] .account-body #top header nav {
-  color: var(--account-muted) !important;
-}
-
-:root[data-theme="light"] .account-body #top header button,
-:root[data-theme="light"] .account-body #top header > div > a[aria-label="سبد خرید"] {
-  color: var(--account-ink) !important;
-  background: #f7f7f7 !important;
-  border: 1px solid var(--account-line);
-}
 
 
 /* =========================================
-   هماهنگی Navbar با سایدبار دسکتاپ
+   Center Navbar inside Account Hero
 ========================================= */
 
-@media (min-width: 769px) {
-  #top {
-    margin-right: 260px;
-  }
-
-  #top > header {
-    width: calc(100% - 60px);
-    max-width: 64rem;
-    margin: 12px auto 0;
-  }
-}
-
-@media (max-width: 768px) {
-  #top {
-    margin-right: 0;
-  }
+#top {
+  width: 100%;
+  margin: 0;
 }
 
 /* =========================================
@@ -918,10 +885,154 @@ body.account-body {
 }
 
 
-/* مشکی کردن متن Navbar در حالت روشن */
-:root[data-theme="light"] #top header nav,
-:root[data-theme="light"] #top header nav a,
-:root[data-theme="light"] #top header button {
-  color: #171717 !important;
+/* =========================================
+   Account Hero - پس‌زمینه برند دلسا
+========================================= */
+
+.account-hero {
+  position: relative;
+  margin: -22px -30px 24px;
+  padding: 12px 30px 28px;
+  overflow: hidden;
+  border-radius: 0 0 2.5rem 2.5rem;
+  color: #fff;
+
+  background:
+    radial-gradient(
+      60% 90% at 85% 0%,
+      #f0414a 0,
+      transparent 62%
+    ),
+    radial-gradient(
+      50% 70% at 5% 100%,
+      #9b1726 0,
+      transparent 60%
+    ),
+    #c8182a;
 }
 
+/* Navbar مشترک */
+.account-hero #top > header {
+  color: #fff !important;
+  background: rgba(255,255,255,.10) !important;
+  border-color: rgba(255,255,255,.22) !important;
+  box-shadow: none !important;
+}
+
+/* ردیف اطلاعات حساب */
+.account-hero .account-topbar {
+  margin-top: 8px;
+}
+
+.account-hero .account-breadcrumb {
+  color: rgba(255,255,255,.75);
+}
+
+.account-hero .account-breadcrumb strong {
+  color: #fff;
+}
+
+.account-hero .account-store-link {
+  color: #fff !important;
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.25);
+}
+
+/* عنوان پیشخوان */
+.account-hero .account-page-heading {
+  margin: 28px 0 0;
+}
+
+.account-hero .account-eyebrow {
+  color: #ffda72;
+}
+
+.account-hero .account-page-heading h1 {
+  color: #fff;
+}
+
+.account-hero .account-page-heading p {
+  color: rgba(255,255,255,.82);
+}
+
+/* تزئین کنار عنوان */
+.account-hero .account-heading-decoration {
+  color: #fff;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* تبلت */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .account-hero {
+    margin-right: -23px;
+    margin-left: -23px;
+    padding-right: 23px;
+    padding-left: 23px;
+  }
+}
+
+/* موبایل */
+@media (max-width: 768px) {
+  .account-hero {
+    margin: -14px -17px 20px;
+    padding: 8px 17px 24px;
+  }
+
+  .account-hero .account-page-heading {
+    margin: 24px 0 0;
+  }
+}
+
+
+/* =========================================
+   Navbar - هماهنگ با Landing Page
+========================================= */
+
+/* هدر کاملاً شفاف */
+.account-hero #top > header {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* لوگو و متن برند */
+.account-hero #top header > div a {
+  color: #fff !important;
+}
+
+/* لینک‌های منو */
+.account-hero #top header nav {
+  color: rgba(255, 255, 255, .85) !important;
+}
+
+.account-hero #top header nav a {
+  color: inherit !important;
+}
+
+/* دکمه‌ها و آیکون‌ها */
+.account-hero #top header button,
+.account-hero #top header > div > a[aria-label="سبد خرید"] {
+  color: #fff !important;
+  background: rgba(255, 255, 255, .15) !important;
+  border: none !important;
+  backdrop-filter: blur(8px);
+}
+
+/* هاور لینک‌ها */
+.account-hero #top header nav a:hover {
+  color: #fff !important;
+}
+
+
+/* Navbar - دقیقاً مشابه Landing */
+.account-hero #top > header {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none !important;
+}

@@ -1,0 +1,927 @@
+/* =========================================
+   Customer Account - Delsa Shop
+   استایل مستقل صفحه حساب کاربری
+========================================= */
+
+:root {
+  --account-bg: #fff6f3;
+  --account-surface: #ffffff;
+  --account-ink: #2b0a10;
+  --account-muted: #805c61;
+  --account-line: #f0d9d5;
+  --account-red: #d91a27;
+  --account-wine: #7d1420;
+  --account-sun: #ffc83d;
+  --account-green: #159b63;
+  --account-shadow: 0 4px 18px rgba(100, 20, 30, .07);
+}
+
+:root[data-theme="dark"] {
+  --account-bg: #1b0609;
+  --account-surface: #2b0c11;
+  --account-ink: #ffefec;
+  --account-muted: #c9a0a5;
+  --account-line: #4a1b22;
+  --account-red: #ff4650;
+  --account-wine: #4c0b14;
+  --account-shadow: 0 4px 18px rgba(0, 0, 0, .16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body.account-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--account-bg);
+  color: var(--account-ink);
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  transition: background .25s, color .25s;
+}
+
+.account-body button,
+.account-body a {
+  font: inherit;
+}
+
+.account-body a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.account-layout {
+  min-height: 100vh;
+}
+
+/* منوی کناری */
+.account-sidebar {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  padding: 28px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  color: #fff;
+  background: linear-gradient(180deg, #7d1420, #650d18);
+  box-shadow: -5px 0 25px rgba(55, 4, 12, .08);
+}
+
+.account-user {
+  text-align: center;
+}
+
+.account-avatar {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  color: #2b0a10;
+  background: var(--account-sun);
+  font-family: Lalezar, sans-serif;
+  font-size: 38px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.16);
+}
+
+.account-user h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.account-user p {
+  margin: 7px 0 0;
+  color: rgba(255,255,255,.72);
+  font-size: 12px;
+}
+
+.account-sidebar-divider {
+  height: 1px;
+  margin: 25px 8px 20px;
+  background: rgba(255,255,255,.2);
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.account-nav-link {
+  min-height: 49px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 14px;
+  color: rgba(255,255,255,.9) !important;
+  font-size: 14px !important;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.account-nav-link:hover {
+  background: rgba(255,255,255,.12);
+  transform: translateX(-2px);
+}
+
+.account-nav-link.active {
+  color: #2b0a10 !important;
+  background: var(--account-sun);
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(0,0,0,.12);
+}
+
+.account-nav-icon {
+  width: 25px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.account-back-link {
+  min-height: 54px;
+  margin-top: auto;
+  padding: 12px 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.9) !important;
+  font-size: 13px !important;
+}
+
+/* محتوای اصلی */
+.account-main {
+  min-height: 100vh;
+  margin-right: 260px;
+  padding: 22px 30px 35px;
+}
+
+.account-topbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.account-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+.account-breadcrumb strong {
+  color: var(--account-ink);
+  font-weight: 700;
+}
+
+.account-store-link {
+  min-height: 40px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--account-line);
+  border-radius: 12px;
+  color: var(--account-wine) !important;
+  background: var(--account-surface);
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: .2s;
+}
+
+:root[data-theme="dark"] .account-store-link {
+  color: #ffb8bd !important;
+}
+
+.account-store-link:hover {
+  border-color: var(--account-red);
+  transform: translateY(-2px);
+}
+
+.account-menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--account-line);
+  border-radius: 12px;
+  color: var(--account-ink);
+  background: var(--account-surface);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.account-page-heading {
+  margin: 29px 0 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-eyebrow {
+  color: var(--account-red);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.account-page-heading h1 {
+  margin: 5px 0 2px;
+  font-family: Lalezar, Vazirmatn, sans-serif;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 400;
+}
+
+.account-page-heading p {
+  margin: 0;
+  color: var(--account-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.account-heading-decoration {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #7d1420;
+  background: #ffe5df;
+  font-size: 28px;
+  transform: rotate(8deg);
+}
+
+/* کارت خوش‌آمدگویی */
+.account-welcome-card {
+  position: relative;
+  min-height: 205px;
+  padding: 27px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(110deg, #7d1420 0%, #a81727 65%, #d91a27 100%);
+  box-shadow: 0 10px 28px rgba(125,20,32,.16);
+}
+
+.account-welcome-card > div:first-child {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.account-welcome-label {
+  color: #ffda72;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-welcome-card h2 {
+  margin: 7px 0 5px;
+  font-family: Lalezar, Vazirmatn, sans-serif;
+  font-size: clamp(23px, 2.6vw, 32px);
+  font-weight: 400;
+}
+
+.account-welcome-card p {
+  margin: 0;
+  color: rgba(255,255,255,.78);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.account-primary-button {
+  min-height: 42px;
+  margin-top: 17px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 11px;
+  color: #2b0a10 !important;
+  background: var(--account-sun);
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.account-primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,.16);
+}
+
+.account-welcome-art {
+  position: relative;
+  width: 190px;
+  height: 160px;
+  flex: 0 0 190px;
+}
+
+.account-art-circle {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  top: 8px;
+  left: 20px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: rgba(255,255,255,.09);
+}
+
+.account-art-gift {
+  position: absolute;
+  top: 22px;
+  left: 53px;
+  font-size: 92px;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.15));
+  transform: rotate(-9deg);
+}
+
+.account-art-star {
+  position: absolute;
+  color: #ffdc77;
+  font-size: 27px;
+}
+
+.star-one { top: 4px; right: 5px; }
+.star-two { bottom: 8px; left: 2px; font-size: 35px; }
+
+/* کارت‌های خلاصه */
+.account-summary-grid {
+  margin-top: 19px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.account-summary-card {
+  min-height: 118px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--account-line);
+  border-radius: 18px;
+  background: var(--account-surface);
+  box-shadow: var(--account-shadow);
+  transition: transform .2s;
+}
+
+.account-summary-card:hover {
+  transform: translateY(-3px);
+}
+
+.account-summary-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  font-size: 23px;
+}
+
+.icon-orders { color: #b91c36; background: #ffe7e8; }
+.icon-pending { color: #b87900; background: #fff1ce; }
+.icon-address { color: #13856a; background: #dcf5ee; }
+
+.account-summary-card p {
+  margin: 0 0 3px;
+  color: var(--account-muted);
+  font-size: 12px;
+}
+
+.account-summary-card strong {
+  display: block;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.account-summary-card span {
+  display: block;
+  margin-top: 3px;
+  color: var(--account-muted);
+  font-size: 10px;
+}
+
+/* پنل‌ها */
+.account-panel {
+  min-width: 0;
+  margin-top: 19px;
+  padding: 21px;
+  border: 1px solid var(--account-line);
+  border-radius: 19px;
+  background: var(--account-surface);
+  box-shadow: var(--account-shadow);
+}
+
+.account-panel-heading {
+  margin-bottom: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.account-panel-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.account-panel-heading p {
+  margin: 4px 0 0;
+  color: var(--account-muted);
+  font-size: 11px;
+}
+
+.account-text-link {
+  color: var(--account-red) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.account-empty-state {
+  min-height: 205px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed var(--account-line);
+  border-radius: 15px;
+  background: var(--account-bg);
+}
+
+.account-empty-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #ffe9e6;
+  font-size: 27px;
+}
+
+.account-empty-state h3 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
+
+.account-empty-state p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--account-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.account-outline-button {
+  min-height: 36px;
+  margin-top: 13px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--account-red);
+  border-radius: 10px;
+  color: var(--account-red) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  transition: .2s;
+}
+
+.account-outline-button:hover {
+  color: #fff !important;
+  background: var(--account-red);
+}
+
+.account-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 16px;
+}
+
+.account-bottom-grid .account-panel {
+  min-height: 235px;
+}
+
+.account-panel-symbol {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--account-wine);
+  background: #ffe8e5;
+  font-size: 22px;
+}
+
+.account-info-row {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--account-line);
+  font-size: 11px;
+}
+
+.account-info-row span {
+  color: var(--account-muted);
+}
+
+.account-info-row strong {
+  font-size: 12px;
+}
+
+.account-panel-action {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--account-red) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.account-address-empty {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--account-muted);
+  font-size: 11px;
+}
+
+.account-address-empty span {
+  font-size: 24px;
+}
+
+.account-address-empty p {
+  margin: 0;
+}
+
+.account-footnote {
+  margin: 22px 0 0;
+  color: var(--account-muted);
+  text-align: center;
+  font-size: 10px;
+}
+
+/* لایه منوی موبایل */
+.account-overlay {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .account-main {
+    padding-right: 23px;
+    padding-left: 23px;
+  }
+
+  .account-summary-card {
+    padding: 15px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .account-sidebar {
+    z-index: 120;
+    width: 275px;
+    max-width: 86%;
+    transform: translateX(105%);
+    transition: transform .25s ease;
+  }
+
+  .account-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .account-overlay {
+    position: fixed;
+    z-index: 110;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: rgba(0,0,0,.52);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+  }
+
+  .account-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .account-main {
+    margin-right: 0;
+    padding: 14px 17px 28px;
+  }
+
+  .account-topbar {
+    min-height: 48px;
+  }
+
+  .account-menu-button {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .account-breadcrumb {
+    flex: 1;
+    font-size: 11px;
+  }
+
+  .account-store-link {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 10px !important;
+  }
+
+  .account-page-heading {
+    margin-top: 24px;
+  }
+
+  .account-welcome-card {
+    min-height: 190px;
+    padding: 23px;
+  }
+
+  .account-welcome-art {
+    width: 130px;
+    flex-basis: 130px;
+    transform: scale(.8);
+    transform-origin: center left;
+  }
+}
+
+@media (max-width: 560px) {
+  .account-page-heading {
+    margin: 20px 0 17px;
+  }
+
+  .account-heading-decoration {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    font-size: 22px;
+  }
+
+  .account-page-heading p {
+    max-width: 290px;
+    font-size: 11px;
+  }
+
+  .account-welcome-card {
+    min-height: 185px;
+    padding: 20px;
+  }
+
+  .account-welcome-card h2 {
+    max-width: 250px;
+    font-size: 23px;
+    line-height: 1.5;
+  }
+
+  .account-welcome-card p {
+    max-width: 250px;
+    font-size: 11px;
+  }
+
+  .account-welcome-art {
+    position: absolute;
+    left: -20px;
+    bottom: -12px;
+    opacity: .48;
+    transform: scale(.72);
+  }
+
+  .account-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .account-summary-card {
+    min-height: 92px;
+    padding: 14px 16px;
+  }
+
+  .account-summary-icon {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+
+  .account-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .account-panel {
+    padding: 17px;
+  }
+
+  .account-empty-state {
+    min-height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   اصلاح نهایی منوی کناری حساب کاربری
+========================================= */
+
+/* دکمه بستن فقط در موبایل نمایش داده می‌شود. */
+.account-sidebar-close {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .account-sidebar {
+    right: 0;
+    left: auto;
+    visibility: visible;
+    transform: none;
+  }
+
+  .account-sidebar-close,
+  .account-overlay,
+  .account-menu-button {
+    display: none !important;
+  }
+
+  .account-main {
+    margin-right: 260px;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .account-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 120;
+    width: 275px;
+    max-width: 86vw;
+    visibility: hidden;
+    transform: translateX(105%);
+    transition:
+      transform .25s ease,
+      visibility .25s ease;
+  }
+
+  .account-sidebar.open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .account-sidebar-close {
+    width: 38px;
+    height: 38px;
+    margin: 0 0 18px auto;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 11px;
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .account-overlay {
+    position: fixed;
+    z-index: 110;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    display: block;
+    background: rgba(0,0,0,.52);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity .25s ease,
+      visibility .25s ease;
+  }
+
+  .account-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .account-main {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .account-menu-button {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+/* =========================================
+   اصلاح Navbar در حالت روشن
+========================================= */
+
+:root[data-theme="light"] .account-body #top > header {
+  background: var(--account-surface) !important;
+  border-color: var(--account-line) !important;
+  color: var(--account-ink);
+  box-shadow: 0 4px 18px rgba(100, 20, 30, .06);
+}
+
+:root[data-theme="light"] .account-body #top header nav {
+  color: var(--account-muted) !important;
+}
+
+:root[data-theme="light"] .account-body #top header button,
+:root[data-theme="light"] .account-body #top header > div > a[aria-label="سبد خرید"] {
+  color: var(--account-ink) !important;
+  background: #f7f7f7 !important;
+  border: 1px solid var(--account-line);
+}
+
+
+/* =========================================
+   هماهنگی Navbar با سایدبار دسکتاپ
+========================================= */
+
+@media (min-width: 769px) {
+  #top {
+    margin-right: 260px;
+  }
+
+  #top > header {
+    width: calc(100% - 60px);
+    max-width: 64rem;
+    margin: 12px auto 0;
+  }
+}
+
+@media (max-width: 768px) {
+  #top {
+    margin-right: 0;
+  }
+}
+
+/* =========================================
+   تنظیم ظریف رنگ سایدبار در حالت تاریک
+========================================= */
+
+:root[data-theme="dark"] .account-sidebar {
+  background: linear-gradient(
+    180deg,
+    #5a0f18,
+    #51060f
+  );
+}
+
+
+/* مشکی کردن متن Navbar در حالت روشن */
+:root[data-theme="light"] #top header nav,
+:root[data-theme="light"] #top header nav a,
+:root[data-theme="light"] #top header button {
+  color: #171717 !important;
+}
+

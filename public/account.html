@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7d1420">
+  <title>حساب کاربری | دلسا شاپ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch (error) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/account.css">
+</head>
+
+<body class="account-body">
+
+  <!-- هدر مشترک سایت؛ توسط app.js ساخته می‌شود -->
+  <div id="top"></div>
+
+  <div class="account-layout">
+
+    <!-- پس‌زمینه منوی موبایل -->
+    <button class="account-overlay" id="accountOverlay"
+      type="button" aria-label="بستن منو"></button>
+
+    <!-- منوی کناری حساب کاربری -->
+    <aside class="account-sidebar" id="accountSidebar">
+      <button
+        class="account-sidebar-close"
+        id="accountSidebarClose"
+        type="button"
+        aria-label="بستن منو"
+      >
+        ✕
+      </button>
+      <div class="account-user">
+        <div class="account-avatar" aria-hidden="true">د</div>
+        <h2 id="accountUserName">سلام، کاربر عزیز</h2>
+        <p>به حساب کاربری دلسا خوش آمدی</p>
+      </div>
+
+      <div class="account-sidebar-divider"></div>
+
+      <nav class="account-nav" aria-label="منوی حساب کاربری">
+        <a class="account-nav-link active" href="#overview">
+          <span class="account-nav-icon" aria-hidden="true">⌂</span>
+          <span>پیشخوان</span>
+        </a>
+        <a class="account-nav-link" href="#orders">
+          <span class="account-nav-icon" aria-hidden="true">▤</span>
+          <span>سفارش‌های من</span>
+        </a>
+        <a class="account-nav-link" href="#profile">
+          <span class="account-nav-icon" aria-hidden="true">♙</span>
+          <span>اطلاعات حساب</span>
+        </a>
+        <a class="account-nav-link" href="#addresses">
+          <span class="account-nav-icon" aria-hidden="true">⌖</span>
+          <span>آدرس‌های من</span>
+        </a>
+        <a class="account-nav-link" href="./cart.html">
+          <span class="account-nav-icon" aria-hidden="true">🛒</span>
+          <span>سبد خرید</span>
+        </a>
+      </nav>
+
+      <a class="account-back-link" href="./landing.html">
+        <span aria-hidden="true">↩</span>
+        بازگشت به فروشگاه
+      </a>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="account-main" id="overview">
+
+      <header class="account-topbar">
+        <button class="account-menu-button" id="accountMenuButton"
+          type="button" aria-label="باز کردن منوی حساب"
+          aria-expanded="false" aria-controls="accountSidebar">
+          ☰
+        </button>
+
+        <div class="account-breadcrumb">
+          <span>دلسا شاپ</span>
+          <span aria-hidden="true">/</span>
+          <strong>حساب کاربری</strong>
+        </div>
+
+        <a class="account-store-link" href="./landing.html">
+          <span aria-hidden="true">⌂</span>
+          <span>مشاهده فروشگاه</span>
+        </a>
+      </header>
+
+      <section class="account-page-heading">
+        <div>
+          <span class="account-eyebrow">پنل مشتریان دلسا شاپ</span>
+          <h1>پیشخوان حساب کاربری</h1>
+          <p>از این قسمت می‌توانی سفارش‌ها و اطلاعات حسابت را مدیریت کنی.</p>
+        </div>
+        <div class="account-heading-decoration" aria-hidden="true">✦</div>
+      </section>
+
+      <!-- کارت خوش‌آمدگویی -->
+      <section class="account-welcome-card">
+        <div>
+          <span class="account-welcome-label">خوش آمدی به دلسا شاپ!</span>
+          <h2>همه چیز برای خرید بعدی آماده است.</h2>
+          <p>سفارش‌ها و اطلاعات حساب خودت را از همین‌جا دنبال کن.</p>
+          <a href="./shop.html" class="account-primary-button">
+            رفتن به فروشگاه
+            <span aria-hidden="true">←</span>
+          </a>
+        </div>
+        <div class="account-welcome-art" aria-hidden="true">
+          <span class="account-art-circle"></span>
+          <span class="account-art-gift">🎁</span>
+          <span class="account-art-star star-one">✦</span>
+          <span class="account-art-star star-two">✧</span>
+        </div>
+      </section>
+
+      <!-- خلاصه وضعیت حساب -->
+      <section class="account-summary-grid" aria-label="خلاصه حساب">
+        <article class="account-summary-card">
+          <div class="account-summary-icon icon-orders" aria-hidden="true">▤</div>
+          <div>
+            <p>کل سفارش‌ها</p>
+            <strong>۰</strong>
+            <span>سفارش ثبت‌شده</span>
+          </div>
+        </article>
+
+        <article class="account-summary-card">
+          <div class="account-summary-icon icon-pending" aria-hidden="true">◷</div>
+          <div>
+            <p>در انتظار پرداخت</p>
+            <strong>۰</strong>
+            <span>سفارش پرداخت‌نشده</span>
+          </div>
+        </article>
+
+        <article class="account-summary-card">
+          <div class="account-summary-icon icon-address" aria-hidden="true">⌖</div>
+          <div>
+            <p>آدرس‌های من</p>
+            <strong>۰</strong>
+            <span>آدرس ذخیره‌شده</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- سفارش‌های اخیر -->
+      <section class="account-panel" id="orders">
+        <div class="account-panel-heading">
+          <div>
+            <h2>آخرین سفارش‌ها</h2>
+            <p>وضعیت خریدهای اخیرت را اینجا می‌بینی.</p>
+          </div>
+          <a href="#orders" class="account-text-link">همه سفارش‌ها</a>
+        </div>
+
+        <div class="account-empty-state">
+          <div class="account-empty-icon" aria-hidden="true">🛍️</div>
+          <h3>هنوز سفارشی ثبت نکرده‌ای</h3>
+          <p>وقتی خریدت را نهایی کنی، اطلاعات سفارش اینجا نمایش داده می‌شود.</p>
+          <a href="./shop.html" class="account-outline-button">شروع خرید</a>
+        </div>
+      </section>
+
+      <!-- اطلاعات حساب و آدرس -->
+      <div class="account-bottom-grid">
+        <section class="account-panel" id="profile">
+          <div class="account-panel-heading">
+            <div>
+              <h2>اطلاعات حساب</h2>
+              <p>مشخصات حساب کاربری تو</p>
+            </div>
+            <span class="account-panel-symbol" aria-hidden="true">♙</span>
+          </div>
+
+          <div class="account-info-row">
+            <span>نام کاربری</span>
+            <strong id="profileName">کاربر عزیز</strong>
+          </div>
+          <div class="account-info-row">
+            <span>شماره موبایل</span>
+            <strong id="profilePhone">—</strong>
+          </div>
+
+          <a href="#profile" class="account-panel-action">ویرایش اطلاعات <span>←</span></a>
+        </section>
+
+        <section class="account-panel" id="addresses">
+          <div class="account-panel-heading">
+            <div>
+              <h2>آدرس‌های من</h2>
+              <p>آدرس‌های تحویل سفارش</p>
+            </div>
+            <span class="account-panel-symbol" aria-hidden="true">⌖</span>
+          </div>
+
+          <div class="account-address-empty">
+            <span aria-hidden="true">📍</span>
+            <p>هنوز آدرسی ثبت نکرده‌ای.</p>
+          </div>
+
+          <a href="#addresses" class="account-panel-action">مدیریت آدرس‌ها <span>←</span></a>
+        </section>
+      </div>
+
+      <p class="account-footnote">
+        برای راهنمایی بیشتر، از طریق راه‌های ارتباطی فروشگاه با ما در تماس باش.
+      </p>
+    </main>
+  </div>
+
+  <!-- فوتر مشترک سایت؛ توسط app.js ساخته می‌شود -->
+  <div id="foot-slot"></div>
+
+  <script src="./js/app.js" defer></script>
+  <script src="./js/account.js" defer></script>
+</body>
+</html>

@@ -199,9 +199,11 @@ const links = cls =>
 
 const brand = size => `
 <a href="landing.html" class="flex items-center gap-2">
-  <svg class="${size}">
-    <use href="#logo"></use>
-  </svg>
+  <img
+    src="./Img/Logo-removebg-preview.png"
+    alt="لوگوی دلسا شاپ"
+    class="${size} object-contain shrink-0 scale-120"
+  >
   <span class="d text-xl md:text-2xl">دلسا شاپ</span>
 </a>
 `;

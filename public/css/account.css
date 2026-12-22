@@ -1036,3 +1036,57 @@ body.account-body {
   -webkit-backdrop-filter: blur(8px);
   box-shadow: none !important;
 }
+
+
+/* =========================================
+   Account Footer - Desktop Alignment
+========================================= */
+
+@media (min-width: 769px) {
+
+  /* هماهنگی عرض فوتر با فضای محتوای اصلی */
+  #foot {
+    width: calc(100% - 260px);
+    margin-right: 260px;
+  }
+
+  /* هماهنگی محدوده داخلی فوتر با Navbar */
+  #foot > div {
+    width: calc(100% - 60px);
+    max-width: 64rem;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+}
+
+
+/* =========================================
+   Account Footer - Mobile Alignment
+========================================= */
+
+@media (max-width: 768px) {
+
+  #foot {
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  #foot > div {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  #foot > div > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #foot nav {
+    justify-content: center;
+  }
+
+}

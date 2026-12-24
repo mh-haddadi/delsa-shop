@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const db = require('./backend/config/db');
 const productRoutes = require('./backend/routes/productRoutes');
 const authRoutes = require('./backend/routes/authRoutes');
+const customerRoutes = require('./backend/routes/customerRoutes');
 
 const app = express();
 app.use(cookieParser());
@@ -12,6 +13,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/customer', customerRoutes);
 
 app.get('/' , (req,res) => {
   res.sendFile(path.join(__dirname, 'public', 'landing.html'))

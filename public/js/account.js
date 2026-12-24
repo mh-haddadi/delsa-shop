@@ -1,4 +1,40 @@
-(() => {
+(async () => {
+
+  // بررسی وضعیت ورود کاربر
+  try {
+    const response = await fetch('/api/auth/me', {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    // اگر کاربر وارد نشده باشد
+    if (response.status === 401) {
+      window.location.replace('./login.html');
+      return;
+    }
+
+    // بررسی خطاهای دیگر سرور
+    if (!response.ok) {
+      throw new Error('خطا در بررسی وضعیت ورود');
+    }
+
+    const data = await response.json();
+
+    if (!data.success || !data.user) {
+      window.location.replace('./login.html');
+      return;
+    }
+
+    // کاربر احراز هویت شده است
+    document.body.style.visibility = 'visible';
+
+  } catch (error) {
+    console.error('Authentication check error:', error);
+    window.location.replace('./login.html');
+    return;
+  }
+
+  // کدهای فعلی منوی حساب کاربری
   const sidebar = document.getElementById('accountSidebar');
   const overlay = document.getElementById('accountOverlay');
   const menuButton = document.getElementById('accountMenuButton');

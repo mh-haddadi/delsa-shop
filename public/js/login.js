@@ -70,7 +70,7 @@
       say('ورود با موفقیت انجام شد.', true);
 
       setTimeout(() => {
-        window.location.href = './landing.html';
+        window.location.href = './account.html';
       }, 800);
 
     } catch (error) {

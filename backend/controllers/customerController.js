@@ -176,8 +176,53 @@ const updateUserAddress = async (req, res) => {
   }
 };
 
+// حذف آدرس مشتری
+const deleteUserAddress = async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    // دریافت و اعتبارسنجی شناسه آدرس
+    const addressId = Number(req.params.id);
+
+    if (!Number.isInteger(addressId) || addressId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'شناسه آدرس معتبر نیست.'
+      });
+    }
+
+    // حذف آدرس از طریق Model
+    const deleted = await customerModel.deleteUserAddress(
+      userId,
+      addressId
+    );
+
+    // بررسی وجود آدرس متعلق به کاربر
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: 'آدرس موردنظر پیدا نشد.'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'آدرس با موفقیت حذف شد.'
+    });
+
+  } catch (error) {
+    console.error('Delete user address error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'خطا در حذف آدرس.'
+    });
+  }
+};
+
 module.exports = {
   getUserAddresses,
   createUserAddress,
-  updateUserAddress
+  updateUserAddress,
+  deleteUserAddress
 };

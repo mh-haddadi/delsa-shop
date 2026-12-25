@@ -25,4 +25,11 @@ router.put(
   customerController.updateUserAddress
 );
 
+// حذف آدرس مشتری
+router.delete(
+  '/addresses/:id',
+  authMiddleware,
+  customerController.deleteUserAddress
+);
+
 module.exports = router;

@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="./css/account.css" />
   </head>
 
-  <body class="account-body" style="visibility: hidden;">
+  <body class="account-body" style="visibility: hidden">
     <!-- هدر مشترک سایت؛ توسط app.js ساخته می‌شود -->
 
     <div class="account-layout">
@@ -89,36 +89,34 @@
 
       <!-- محتوای اصلی -->
       <main class="account-main" id="overview">
-
         <div class="account-hero">
           <!-- هدر مشترک سایت -->
           <div id="top"></div>
 
           <header class="account-topbar">
-          <button
-            class="account-menu-button"
-            id="accountMenuButton"
-            type="button"
-            aria-label="باز کردن منوی حساب"
-            aria-expanded="false"
-            aria-controls="accountSidebar"
-          >
-            ☰
-          </button>
+            <button
+              class="account-menu-button"
+              id="accountMenuButton"
+              type="button"
+              aria-label="باز کردن منوی حساب"
+              aria-expanded="false"
+              aria-controls="accountSidebar"
+            >
+              ☰
+            </button>
 
-          <div class="account-breadcrumb">
-            <span>دلسا شاپ</span>
-            <span aria-hidden="true">/</span>
-            <strong>حساب کاربری</strong>
-          </div>
+            <div class="account-breadcrumb">
+              <span>دلسا شاپ</span>
+              <span aria-hidden="true">/</span>
+              <strong>حساب کاربری</strong>
+            </div>
 
-          <a class="account-store-link" href="./landing.html">
-            <span aria-hidden="true">⌂</span>
-            <span>مشاهده فروشگاه</span>
-          </a>
-
+            <a class="account-store-link" href="./landing.html">
+              <span aria-hidden="true">⌂</span>
+              <span>مشاهده فروشگاه</span>
+            </a>
+          </header>
         </div>
-        </header>
 
         <section class="account-page-heading">
           <div>
@@ -128,7 +126,6 @@
           </div>
           <div class="account-heading-decoration" aria-hidden="true">✦</div>
         </section>
-      
 
         <!-- کارت خوش‌آمدگویی -->
         <section class="account-welcome-card">
@@ -179,7 +176,7 @@
             </div>
             <div>
               <p>آدرس‌های من</p>
-              <strong>۰</strong>
+              <strong id="accountAddressCount">۰</strong>
               <span>آدرس ذخیره‌شده</span>
             </div>
           </article>
@@ -239,9 +236,11 @@
               <span class="account-panel-symbol" aria-hidden="true">⌖</span>
             </div>
 
-            <div class="account-address-empty">
-              <span aria-hidden="true">📍</span>
-              <p>هنوز آدرسی ثبت نکرده‌ای.</p>
+            <div id="accountAddressesList">
+              <div class="account-address-empty">
+                <span aria-hidden="true">📍</span>
+                <p>هنوز آدرسی ثبت نکرده‌ای.</p>
+              </div>
             </div>
 
             <a href="#addresses" class="account-panel-action"

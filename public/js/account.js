@@ -36,6 +36,95 @@
 
     // نمایش شماره موبایل
     document.getElementById("profilePhone").textContent = user.phone;
+    // دریافت و نمایش آدرس‌های کاربر
+    async function loadCustomerAddresses() {
+      const addressCount = document.getElementById("accountAddressCount");
+      const addressesList = document.getElementById("accountAddressesList");
+
+      if (!addressCount || !addressesList) return;
+
+      try {
+        const response = await fetch("/api/customer/addresses", {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (!response.ok) {
+          throw new Error("خطا در دریافت آدرس‌ها");
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.data)) {
+          throw new Error("اطلاعات آدرس‌ها معتبر نیست");
+        }
+
+        const addresses = result.data;
+
+        // به‌روزرسانی تعداد آدرس‌ها
+        addressCount.textContent = addresses.length.toLocaleString("fa-IR");
+
+        // اگر آدرسی وجود نداشت، همان پیام خالی باقی بماند
+        if (addresses.length === 0) return;
+
+        // پاک کردن محتوای قبلی
+        addressesList.replaceChildren();
+
+        addresses.forEach((address) => {
+          const card = document.createElement("article");
+          card.className = "account-address-card";
+
+          // عنوان آدرس
+          const header = document.createElement("div");
+          header.className = "account-address-card-header";
+
+          const title = document.createElement("h3");
+          title.className = "account-address-title";
+          title.textContent = address.title;
+
+          header.appendChild(title);
+
+          // برچسب آدرس پیش‌فرض
+          if (Number(address.is_default) === 1) {
+            const badge = document.createElement("span");
+            badge.className = "account-address-default";
+            badge.textContent = "آدرس پیش‌فرض";
+            header.appendChild(badge);
+          }
+
+          // شهر و استان
+          const location = document.createElement("p");
+          location.className = "account-address-location";
+          location.textContent = `${address.province}، ${address.city}`;
+
+          // نشانی کامل
+          const addressLine = document.createElement("p");
+          addressLine.className = "account-address-line";
+          addressLine.textContent = address.address_line;
+
+          // کد پستی
+          const postalCode = document.createElement("p");
+          postalCode.className = "account-address-postal";
+          postalCode.textContent = `کد پستی: ${address.postal_code}`;
+
+          card.append(header, location, addressLine, postalCode);
+          addressesList.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Customer addresses error:", error);
+
+        addressCount.textContent = "۰";
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "account-address-error";
+        errorMessage.textContent = "دریافت آدرس‌ها با مشکل مواجه شد.";
+
+        addressesList.replaceChildren(errorMessage);
+      }
+    }
+
+    // اجرای دریافت آدرس‌ها
+    await loadCustomerAddresses();
 
     // نمایش داشبورد پس از دریافت اطلاعات
     document.body.style.visibility = "visible";

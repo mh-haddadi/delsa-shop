@@ -13,7 +13,7 @@
   --account-wine: #7d1420;
   --account-sun: #ffc83d;
   --account-green: #159b63;
-  --account-shadow: 0 4px 18px rgba(100, 20, 30, .07);
+  --account-shadow: 0 4px 18px rgba(100, 20, 30, 0.07);
 }
 
 :root[data-theme="dark"] {
@@ -24,7 +24,7 @@
   --account-line: #4a1b22;
   --account-red: #ff4650;
   --account-wine: #4c0b14;
-  --account-shadow: 0 4px 18px rgba(0, 0, 0, .16);
+  --account-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
 }
 
 * {
@@ -42,7 +42,9 @@ body.account-body {
   background: var(--account-bg);
   color: var(--account-ink);
   font-family: Vazirmatn, Tahoma, sans-serif;
-  transition: background .25s, color .25s;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
 
 .account-body button,
@@ -73,7 +75,7 @@ body.account-body {
   overflow-y: auto;
   color: #fff;
   background: linear-gradient(180deg, #7d1420, #650d18);
-  box-shadow: -5px 0 25px rgba(55, 4, 12, .08);
+  box-shadow: -5px 0 25px rgba(55, 4, 12, 0.08);
 }
 
 .account-user {
@@ -86,13 +88,13 @@ body.account-body {
   margin: 0 auto 12px;
   display: grid;
   place-items: center;
-  border: 2px solid rgba(255,255,255,.7);
+  border: 2px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
   color: #2b0a10;
   background: var(--account-sun);
   font-family: Lalezar, sans-serif;
   font-size: 38px;
-  box-shadow: 0 8px 22px rgba(0,0,0,.16);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
 }
 
 .account-user h2 {
@@ -103,14 +105,14 @@ body.account-body {
 
 .account-user p {
   margin: 7px 0 0;
-  color: rgba(255,255,255,.72);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12px;
 }
 
 .account-sidebar-divider {
   height: 1px;
   margin: 25px 8px 20px;
-  background: rgba(255,255,255,.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .account-nav {
@@ -126,13 +128,16 @@ body.account-body {
   align-items: center;
   gap: 13px;
   border-radius: 14px;
-  color: rgba(255,255,255,.9) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
   font-size: 14px !important;
-  transition: background .2s, color .2s, transform .2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
 }
 
 .account-nav-link:hover {
-  background: rgba(255,255,255,.12);
+  background: rgba(255, 255, 255, 0.12);
   transform: translateX(-2px);
 }
 
@@ -140,7 +145,7 @@ body.account-body {
   color: #2b0a10 !important;
   background: var(--account-sun);
   font-weight: 800;
-  box-shadow: 0 5px 14px rgba(0,0,0,.12);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
 }
 
 .account-nav-icon {
@@ -157,8 +162,8 @@ body.account-body {
   display: flex;
   align-items: center;
   gap: 11px;
-  border-top: 1px solid rgba(255,255,255,.2);
-  color: rgba(255,255,255,.9) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9) !important;
   font-size: 13px !important;
 }
 
@@ -202,7 +207,7 @@ body.account-body {
   background: var(--account-surface);
   font-size: 12px !important;
   font-weight: 700 !important;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :root[data-theme="dark"] .account-store-link {
@@ -278,7 +283,7 @@ body.account-body {
   border-radius: 22px;
   color: #fff;
   background: linear-gradient(110deg, #7d1420 0%, #a81727 65%, #d91a27 100%);
-  box-shadow: 0 10px 28px rgba(125,20,32,.16);
+  box-shadow: 0 10px 28px rgba(125, 20, 32, 0.16);
 }
 
 .account-welcome-card > div:first-child {
@@ -302,7 +307,7 @@ body.account-body {
 
 .account-welcome-card p {
   margin: 0;
-  color: rgba(255,255,255,.78);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -319,12 +324,14 @@ body.account-body {
   background: var(--account-sun);
   font-size: 12px !important;
   font-weight: 800 !important;
-  transition: transform .2s, box-shadow .2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .account-primary-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0,0,0,.16);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.16);
 }
 
 .account-welcome-art {
@@ -340,9 +347,9 @@ body.account-body {
   height: 145px;
   top: 8px;
   left: 20px;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
-  background: rgba(255,255,255,.09);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .account-art-gift {
@@ -350,7 +357,7 @@ body.account-body {
   top: 22px;
   left: 53px;
   font-size: 92px;
-  filter: drop-shadow(0 8px 8px rgba(0,0,0,.15));
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.15));
   transform: rotate(-9deg);
 }
 
@@ -360,8 +367,15 @@ body.account-body {
   font-size: 27px;
 }
 
-.star-one { top: 4px; right: 5px; }
-.star-two { bottom: 8px; left: 2px; font-size: 35px; }
+.star-one {
+  top: 4px;
+  right: 5px;
+}
+.star-two {
+  bottom: 8px;
+  left: 2px;
+  font-size: 35px;
+}
 
 /* کارت‌های خلاصه */
 .account-summary-grid {
@@ -381,7 +395,7 @@ body.account-body {
   border-radius: 18px;
   background: var(--account-surface);
   box-shadow: var(--account-shadow);
-  transition: transform .2s;
+  transition: transform 0.2s;
 }
 
 .account-summary-card:hover {
@@ -398,9 +412,18 @@ body.account-body {
   font-size: 23px;
 }
 
-.icon-orders { color: #b91c36; background: #ffe7e8; }
-.icon-pending { color: #b87900; background: #fff1ce; }
-.icon-address { color: #13856a; background: #dcf5ee; }
+.icon-orders {
+  color: #b91c36;
+  background: #ffe7e8;
+}
+.icon-pending {
+  color: #b87900;
+  background: #fff1ce;
+}
+.icon-address {
+  color: #13856a;
+  background: #dcf5ee;
+}
 
 .account-summary-card p {
   margin: 0 0 3px;
@@ -505,7 +528,7 @@ body.account-body {
   color: var(--account-red) !important;
   font-size: 11px !important;
   font-weight: 800 !important;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .account-outline-button:hover {
@@ -610,7 +633,7 @@ body.account-body {
     width: 275px;
     max-width: 86%;
     transform: translateX(105%);
-    transition: transform .25s ease;
+    transition: transform 0.25s ease;
   }
 
   .account-sidebar.open {
@@ -625,10 +648,10 @@ body.account-body {
     height: 100%;
     border: 0;
     display: block;
-    background: rgba(0,0,0,.52);
+    background: rgba(0, 0, 0, 0.52);
     opacity: 0;
     visibility: hidden;
-    transition: .25s;
+    transition: 0.25s;
   }
 
   .account-overlay.show {
@@ -673,7 +696,7 @@ body.account-body {
   .account-welcome-art {
     width: 130px;
     flex-basis: 130px;
-    transform: scale(.8);
+    transform: scale(0.8);
     transform-origin: center left;
   }
 }
@@ -715,8 +738,8 @@ body.account-body {
     position: absolute;
     left: -20px;
     bottom: -12px;
-    opacity: .48;
-    transform: scale(.72);
+    opacity: 0.48;
+    transform: scale(0.72);
   }
 
   .account-summary-grid {
@@ -754,10 +777,9 @@ body.account-body {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
-
 
 /* =========================================
    اصلاح نهایی منوی کناری حساب کاربری
@@ -801,8 +823,8 @@ body.account-body {
     visibility: hidden;
     transform: translateX(105%);
     transition:
-      transform .25s ease,
-      visibility .25s ease;
+      transform 0.25s ease,
+      visibility 0.25s ease;
   }
 
   .account-sidebar.open {
@@ -817,10 +839,10 @@ body.account-body {
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    border: 1px solid rgba(255,255,255,.25);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 11px;
     color: #fff;
-    background: rgba(255,255,255,.12);
+    background: rgba(255, 255, 255, 0.12);
     font-size: 18px;
     cursor: pointer;
   }
@@ -834,13 +856,13 @@ body.account-body {
     padding: 0;
     border: 0;
     display: block;
-    background: rgba(0,0,0,.52);
+    background: rgba(0, 0, 0, 0.52);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity .25s ease,
-      visibility .25s ease;
+      opacity 0.25s ease,
+      visibility 0.25s ease;
   }
 
   .account-overlay.show {
@@ -860,9 +882,6 @@ body.account-body {
   }
 }
 
-
-
-
 /* =========================================
    Center Navbar inside Account Hero
 ========================================= */
@@ -877,13 +896,8 @@ body.account-body {
 ========================================= */
 
 :root[data-theme="dark"] .account-sidebar {
-  background: linear-gradient(
-    180deg,
-    #5a0f18,
-    #51060f
-  );
+  background: linear-gradient(180deg, #5a0f18, #51060f);
 }
-
 
 /* =========================================
    Account Hero - پس‌زمینه برند دلسا
@@ -898,24 +912,15 @@ body.account-body {
   color: #fff;
 
   background:
-    radial-gradient(
-      60% 90% at 85% 0%,
-      #f0414a 0,
-      transparent 62%
-    ),
-    radial-gradient(
-      50% 70% at 5% 100%,
-      #9b1726 0,
-      transparent 60%
-    ),
-    #c8182a;
+    radial-gradient(60% 90% at 85% 0%, #f0414a 0, transparent 62%),
+    radial-gradient(50% 70% at 5% 100%, #9b1726 0, transparent 60%), #c8182a;
 }
 
 /* Navbar مشترک */
 .account-hero #top > header {
   color: #fff !important;
-  background: rgba(255,255,255,.10) !important;
-  border-color: rgba(255,255,255,.22) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
   box-shadow: none !important;
 }
 
@@ -925,7 +930,7 @@ body.account-body {
 }
 
 .account-hero .account-breadcrumb {
-  color: rgba(255,255,255,.75);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .account-hero .account-breadcrumb strong {
@@ -934,8 +939,8 @@ body.account-body {
 
 .account-hero .account-store-link {
   color: #fff !important;
-  background: rgba(255,255,255,.12);
-  border-color: rgba(255,255,255,.25);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 /* عنوان پیشخوان */
@@ -952,14 +957,14 @@ body.account-body {
 }
 
 .account-hero .account-page-heading p {
-  color: rgba(255,255,255,.82);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 /* تزئین کنار عنوان */
 .account-hero .account-heading-decoration {
   color: #fff;
-  background: rgba(255,255,255,.15);
-  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* تبلت */
@@ -984,7 +989,6 @@ body.account-body {
   }
 }
 
-
 /* =========================================
    Navbar - هماهنگ با Landing Page
 ========================================= */
@@ -1005,7 +1009,7 @@ body.account-body {
 
 /* لینک‌های منو */
 .account-hero #top header nav {
-  color: rgba(255, 255, 255, .85) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .account-hero #top header nav a {
@@ -1016,7 +1020,7 @@ body.account-body {
 .account-hero #top header button,
 .account-hero #top header > div > a[aria-label="سبد خرید"] {
   color: #fff !important;
-  background: rgba(255, 255, 255, .15) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
   border: none !important;
   backdrop-filter: blur(8px);
 }
@@ -1026,24 +1030,21 @@ body.account-body {
   color: #fff !important;
 }
 
-
 /* Navbar - دقیقاً مشابه Landing */
 .account-hero #top > header {
   color: #fff !important;
-  background: rgba(255, 255, 255, 0.10) !important;
-  border-color: rgba(255, 255, 255, 0.20) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: none !important;
 }
-
 
 /* =========================================
    Account Footer - Desktop Alignment
 ========================================= */
 
 @media (min-width: 769px) {
-
   /* هماهنگی عرض فوتر با فضای محتوای اصلی */
   #foot {
     width: calc(100% - 260px);
@@ -1057,16 +1058,13 @@ body.account-body {
     margin-right: auto;
     margin-left: auto;
   }
-
 }
-
 
 /* =========================================
    Account Footer - Mobile Alignment
 ========================================= */
 
 @media (max-width: 768px) {
-
   #foot {
     width: 100%;
     margin-right: 0;
@@ -1088,5 +1086,110 @@ body.account-body {
   #foot nav {
     justify-content: center;
   }
+}
 
+/* Customer Address Cards */
+#accountAddressesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.account-address-card {
+  padding: 20px;
+  border: 1px solid var(--border-color, #eadde0);
+  border-radius: 14px;
+  background: var(--card-bg, #f5f4f4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.account-address-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+}
+
+.account-address-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.account-address-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.account-address-default {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(125, 20, 32, 0.1);
+  color: #7d1420;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-address-location,
+.account-address-line,
+.account-address-postal {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text-secondary, #777);
+}
+
+.account-address-line {
+  color: var(--text-primary, #333);
+  overflow-wrap: anywhere;
+}
+
+.account-address-error {
+  color: #c62828;
+  font-size: 14px;
+  padding: 12px;
+}
+
+/* Dark Theme */
+body.dark .account-address-card {
+  background: var(--card-bg, #6f2230);
+  border-color: #49232a;
+}
+
+body.dark .account-address-title,
+body.dark .account-address-line {
+  color: #f5e9eb;
+}
+
+body.dark .account-address-location,
+body.dark .account-address-postal {
+  color: #c5aeb2;
+}
+
+/* Dark Theme - Customer Address Cards */
+:root[data-theme="dark"] .account-address-card {
+  background: #491621;
+  border-color: #63303a;
+}
+
+:root[data-theme="dark"] .account-address-title,
+:root[data-theme="dark"] .account-address-line {
+  color: #ffefec;
+}
+
+:root[data-theme="dark"] .account-address-location,
+:root[data-theme="dark"] .account-address-postal {
+  color: #d6b8bd;
+}
+
+:root[data-theme="dark"] .account-address-default {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffb8c0;
 }

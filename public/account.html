@@ -233,8 +233,20 @@
                 <h2>آدرس‌های من</h2>
                 <p>آدرس‌های تحویل سفارش</p>
               </div>
-              <span class="account-panel-symbol" aria-hidden="true">⌖</span>
+
+              <button
+                class="account-primary-button"
+                id="addAddressButton"
+                type="button"
+              >
+                افزودن آدرس
+                <span aria-hidden="true">+</span>
+              </button>
             </div>
+
+            <p id="addressLimitMessage" class="account-address-limit">
+              حداکثر می‌توانی ۳ آدرس ذخیره کنی.
+            </p>
 
             <div id="accountAddressesList">
               <div class="account-address-empty">
@@ -243,9 +255,120 @@
               </div>
             </div>
 
-            <a href="#addresses" class="account-panel-action"
-              >مدیریت آدرس‌ها <span>←</span></a
+            <!-- پنجره ثبت و ویرایش آدرس -->
+            <dialog
+              class="account-address-dialog"
+              id="addressDialog"
+              aria-labelledby="addressDialogTitle"
             >
+              <div class="account-address-dialog-header">
+                <h3 id="addressDialogTitle">ثبت آدرس جدید</h3>
+
+                <button
+                  class="account-address-close"
+                  id="closeAddressDialog"
+                  type="button"
+                  aria-label="بستن پنجره"
+                >
+                  ×
+                </button>
+              </div>
+
+              <form id="addressForm">
+                <input type="hidden" id="addressId" />
+
+                <div class="account-address-form-grid">
+                  <label class="account-address-field">
+                    عنوان آدرس
+                    <input
+                      type="text"
+                      id="addressTitle"
+                      maxlength="50"
+                      placeholder="مثلاً خانه یا محل کار"
+                      required
+                    />
+                  </label>
+
+                  <label class="account-address-field">
+                    استان
+                    <input
+                      type="text"
+                      id="addressProvince"
+                      maxlength="60"
+                      placeholder="مثلاً البرز"
+                      required
+                    />
+                  </label>
+
+                  <label class="account-address-field">
+                    شهر
+                    <input
+                      type="text"
+                      id="addressCity"
+                      maxlength="60"
+                      placeholder="مثلاً کرج"
+                      required
+                    />
+                  </label>
+
+                  <label class="account-address-field">
+                    کد پستی
+                    <input
+                      type="text"
+                      id="addressPostalCode"
+                      inputmode="numeric"
+                      maxlength="10"
+                      minlength="10"
+                      pattern="[0-9]{10}"
+                      placeholder="کد پستی ۱۰ رقمی"
+                      required
+                    />
+                  </label>
+
+                  <label class="account-address-field account-address-full">
+                    نشانی کامل
+                    <textarea
+                      id="addressLine"
+                      rows="3"
+                      maxlength="500"
+                      placeholder="خیابان، کوچه، پلاک و واحد..."
+                      required
+                    ></textarea>
+                  </label>
+                </div>
+
+                <label class="account-address-default-option">
+                  <input type="checkbox" id="addressIsDefault" />
+                  این آدرس، آدرس پیش‌فرض من باشد.
+                </label>
+
+                <p
+                  id="addressFormError"
+                  class="account-address-error"
+                  role="alert"
+                  aria-live="polite"
+                  hidden
+                ></p>
+
+                <div class="account-address-form-actions">
+                  <button
+                    class="account-address-cancel"
+                    id="cancelAddressForm"
+                    type="button"
+                  >
+                    انصراف
+                  </button>
+
+                  <button
+                    class="account-primary-button"
+                    id="submitAddressForm"
+                    type="submit"
+                  >
+                    ذخیره آدرس
+                  </button>
+                </div>
+              </form>
+            </dialog>
           </section>
         </div>
 

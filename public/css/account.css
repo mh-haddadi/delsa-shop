@@ -1129,7 +1129,8 @@ body.account-body {
 }
 
 .account-address-default {
-  padding: 5px 10px;
+  padding: 5px 7px;
+  text-align: center;
   border-radius: 20px;
   background: rgba(125, 20, 32, 0.1);
   color: #7d1420;
@@ -1192,4 +1193,418 @@ body.dark .account-address-postal {
 :root[data-theme="dark"] .account-address-default {
   background: rgba(255, 255, 255, 0.1);
   color: #ffb8c0;
+}
+
+
+/* =========================================
+   Customer Address Management
+========================================= */
+
+/* پیام محدودیت تعداد آدرس */
+.account-address-limit {
+  margin: 0 0 15px;
+  color: var(--account-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* دکمه افزودن آدرس در عنوان پنل */
+.account-panel-heading .account-primary-button {
+  margin-top: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: none;
+}
+
+/* حالت غیرفعال دکمه افزودن */
+.account-primary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* پنجره ثبت و ویرایش آدرس */
+.account-address-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  margin: auto;
+  padding: 25px;
+  overflow-y: auto;
+
+  border: 1px solid var(--account-line);
+  border-radius: 20px;
+
+  color: var(--account-ink);
+  background: var(--account-surface);
+
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+}
+
+.account-address-dialog::backdrop {
+  background: rgba(25, 5, 9, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+/* سربرگ پنجره */
+.account-address-dialog-header {
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-address-dialog-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* دکمه بستن پنجره */
+.account-address-close {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--account-line);
+  border-radius: 10px;
+
+  color: var(--account-ink);
+  background: var(--account-bg);
+
+  font-size: 23px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.account-address-close:hover {
+  color: #fff;
+  background: var(--account-red);
+  border-color: var(--account-red);
+}
+
+/* چیدمان فیلدهای فرم */
+.account-address-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 14px;
+}
+
+/* هر فیلد */
+.account-address-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  color: var(--account-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* فیلد تمام‌عرض */
+.account-address-full {
+  grid-column: 1 / -1;
+}
+
+/* ورودی‌ها و textarea */
+.account-address-field input,
+.account-address-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+
+  border: 1px solid var(--account-line);
+  border-radius: 10px;
+  outline: none;
+
+  color: var(--account-ink);
+  background: var(--account-bg);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.account-address-field input {
+  min-height: 43px;
+}
+
+.account-address-field textarea {
+  min-height: 95px;
+  resize: vertical;
+  line-height: 1.9;
+}
+
+/* حالت فوکوس ورودی‌ها */
+.account-address-field input:focus,
+.account-address-field textarea:focus {
+  border-color: var(--account-red);
+  box-shadow: 0 0 0 3px rgba(217, 26, 39, 0.1);
+}
+
+.account-address-field input::placeholder,
+.account-address-field textarea::placeholder {
+  color: var(--account-muted);
+  opacity: 0.75;
+}
+
+/* گزینه آدرس پیش‌فرض */
+.account-address-default-option {
+  margin-top: 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--account-ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.account-address-default-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--account-red);
+  cursor: pointer;
+}
+
+/* خطای فرم */
+.account-address-error {
+  margin: 15px 0 0;
+  border-radius: 9px;
+  background: rgba(198, 40, 40, 0.08);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* دکمه‌های فرم */
+.account-address-form-actions {
+  margin-top: 23px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-address-form-actions .account-primary-button {
+  margin-top: 0;
+  min-width: 115px;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+/* دکمه انصراف */
+.account-address-cancel {
+  min-height: 42px;
+  padding: 0 17px;
+
+  border: 1px solid var(--account-line);
+  border-radius: 10px;
+
+  color: var(--account-ink);
+  background: var(--account-bg);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.account-address-cancel:hover {
+  border-color: var(--account-red);
+  color: var(--account-red);
+}
+
+/* نمایش بهتر در موبایل */
+@media (max-width: 560px) {
+  .account-panel-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .account-panel-heading .account-primary-button {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 11px !important;
+  }
+
+  .account-address-dialog {
+    padding: 19px;
+    border-radius: 16px;
+  }
+
+  .account-address-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .account-address-full {
+    grid-column: auto;
+  }
+
+  .account-address-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .account-address-form-actions button {
+    width: 100%;
+  }
+}
+
+
+/* دکمه‌های عملیات آدرس */
+.account-address-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.account-address-edit-button {
+  padding: 7px 15px;
+  border: 1px solid var(--account-line);
+  border-radius: 8px;
+
+  color: var(--account-red);
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.account-address-edit-button:hover {
+  color: #fff;
+  background: var(--account-red);
+  border-color: var(--account-red);
+}
+
+.account-address-edit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* دکمه حذف ادرس */
+.account-address-delete-button {
+  padding: 7px 15px;
+  border: 1px solid rgba(198, 40, 40, 0.25);
+  border-radius: 8px;
+
+  color: #c62828;
+  background: rgba(198, 40, 40, 0.06);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.account-address-delete-button:hover {
+  color: #fff;
+  background: #c62828;
+  border-color: #c62828;
+}
+
+.account-address-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* استایل دکمه پیش فرض */
+.account-address-default-button {
+  padding: 7px 15px;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  border-radius: 8px;
+
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.07);
+
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.account-address-default-button:hover {
+  color: #fff;
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.account-address-default-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* دکمه انتخاب به عنوان پیش فرض */
+.account-address-set-default {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+
+  padding: 3px 10px;
+  margin: 0;
+  border-radius: 20px;
+
+  font-size: 13px !important;
+  line-height: 1.5;
+  color: #287d53de;
+  background: #e5f3ea78;
+  border: 1px solid #C5E5D1;
+
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.account-address-set-default:hover {
+  background: #D7EDDF;
+  border-color: #A9D7BA;
+}
+
+.account-address-set-default:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* هدر کارت آدرس */
+.account-address-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
+}
+
+/* عنوان آدرس */
+.account-address-title {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* موقعیت برچسب انتخاب پیش‌فرض */
+.account-address-set-default {
+  flex: 0 0 auto;
+  margin: 0;
 }

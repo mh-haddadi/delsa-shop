@@ -37,11 +37,12 @@
     // نمایش شماره موبایل
     document.getElementById("profilePhone").textContent = user.phone;
     // دریافت و نمایش آدرس‌های کاربر
+    // دریافت و نمایش آدرس‌های کاربر
     async function loadCustomerAddresses() {
       const addressCount = document.getElementById("accountAddressCount");
       const addressesList = document.getElementById("accountAddressesList");
 
-      if (!addressCount || !addressesList) return;
+      if (!addressCount || !addressesList) return false;
 
       try {
         const response = await fetch("/api/customer/addresses", {
@@ -49,32 +50,52 @@
           credentials: "include",
         });
 
-        if (!response.ok) {
-          throw new Error("خطا در دریافت آدرس‌ها");
-        }
-
         const result = await response.json();
 
-        if (!result.success || !Array.isArray(result.data)) {
-          throw new Error("اطلاعات آدرس‌ها معتبر نیست");
+        if (!response.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error(result.message || "خطا در دریافت آدرس‌ها");
         }
 
         const addresses = result.data;
 
-        // به‌روزرسانی تعداد آدرس‌ها
         addressCount.textContent = addresses.length.toLocaleString("fa-IR");
-
-        // اگر آدرسی وجود نداشت، همان پیام خالی باقی بماند
-        if (addresses.length === 0) return;
-
-        // پاک کردن محتوای قبلی
         addressesList.replaceChildren();
+
+        // مدیریت محدودیت حداکثر سه آدرس
+        const addressLimitMessage = document.getElementById(
+          "addressLimitMessage",
+        );
+
+        const addressLimitReached = addresses.length >= 3;
+
+        addAddressButton.disabled = addressLimitReached;
+
+        if (addressLimitMessage) {
+          addressLimitMessage.hidden = !addressLimitReached;
+        }
+
+        // اگر آدرسی وجود نداشت، پیام خالی نمایش داده شود
+        if (addresses.length === 0) {
+          const emptyState = document.createElement("div");
+          emptyState.className = "account-address-empty";
+
+          const icon = document.createElement("span");
+          icon.textContent = "📍";
+          icon.setAttribute("aria-hidden", "true");
+
+          const message = document.createElement("p");
+          message.textContent = "هنوز آدرسی ثبت نکرده‌ای.";
+
+          emptyState.append(icon, message);
+          addressesList.appendChild(emptyState);
+
+          return true;
+        }
 
         addresses.forEach((address) => {
           const card = document.createElement("article");
           card.className = "account-address-card";
 
-          // عنوان آدرس
           const header = document.createElement("div");
           header.className = "account-address-card-header";
 
@@ -82,34 +103,145 @@
           title.className = "account-address-title";
           title.textContent = address.title;
 
-          header.appendChild(title);
+          const isDefault = Number(address.is_default) === 1;
 
-          // برچسب آدرس پیش‌فرض
-          if (Number(address.is_default) === 1) {
-            const badge = document.createElement("span");
-            badge.className = "account-address-default";
+          const badge = document.createElement(isDefault ? "span" : "button");
+
+          badge.className = isDefault
+            ? "account-address-default"
+            : "account-address-default account-address-set-default";
+
+          if (isDefault) {
             badge.textContent = "آدرس پیش‌فرض";
-            header.appendChild(badge);
-          }
+          } else {
+            badge.type = "button";
+            badge.textContent = "انتخاب به‌عنوان پیش‌فرض";
 
-          // شهر و استان
+            badge.addEventListener("click", async () => {
+              badge.disabled = true;
+              badge.textContent = "در حال تغییر...";
+
+              try {
+                const response = await fetch(
+                  `/api/customer/addresses/${address.id}`,
+                  {
+                    method: "PUT",
+                    credentials: "include",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                      title: address.title,
+                      province: address.province,
+                      city: address.city,
+                      addressLine: address.address_line,
+                      postalCode: address.postal_code,
+                      isDefault: true,
+                    }),
+                  },
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                  throw new Error(
+                    result.message || "تغییر آدرس پیش‌فرض ناموفق بود.",
+                  );
+                }
+
+                await loadCustomerAddresses();
+
+                alert("آدرس پیش‌فرض با موفقیت تغییر کرد.");
+              } catch (error) {
+                console.error("Change default address error:", error);
+
+                alert(error.message);
+
+                badge.disabled = false;
+                badge.textContent = "انتخاب به‌عنوان پیش‌فرض";
+              }
+            });
+          }
+          header.appendChild(title);
+          header.appendChild(badge);
+
           const location = document.createElement("p");
           location.className = "account-address-location";
           location.textContent = `${address.province}، ${address.city}`;
 
-          // نشانی کامل
           const addressLine = document.createElement("p");
           addressLine.className = "account-address-line";
           addressLine.textContent = address.address_line;
 
-          // کد پستی
           const postalCode = document.createElement("p");
           postalCode.className = "account-address-postal";
           postalCode.textContent = `کد پستی: ${address.postal_code}`;
 
-          card.append(header, location, addressLine, postalCode);
+          // دکمه ویرایش آدرس
+          const actions = document.createElement("div");
+          actions.className = "account-address-actions";
+
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "account-address-edit-button";
+          editButton.textContent = "ویرایش";
+
+          editButton.addEventListener("click", () => {
+            openEditAddressDialog(address);
+          });
+
+          actions.appendChild(editButton);
+
+          // دکمه حذف آدرس
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "account-address-delete-button";
+          deleteButton.textContent = "حذف";
+
+          deleteButton.addEventListener("click", async () => {
+            const confirmed = window.confirm(
+              `آیا واقعاً می‌خواهی آدرس «${address.title}» را حذف کنی؟`,
+            );
+
+            // اگر کاربر انصراف داد، عملیات متوقف شود
+            if (!confirmed) return;
+
+            deleteButton.disabled = true;
+            deleteButton.textContent = "در حال حذف...";
+
+            try {
+              const response = await fetch(
+                `/api/customer/addresses/${address.id}`,
+                {
+                  method: "DELETE",
+                  credentials: "include",
+                },
+              );
+
+              const result = await response.json();
+
+              if (!response.ok || !result.success) {
+                throw new Error(result.message || "حذف آدرس ناموفق بود.");
+              }
+
+              // دریافت دوباره فهرست آدرس‌ها
+              await loadCustomerAddresses();
+            } catch (error) {
+              console.error("Delete customer address error:", error);
+
+              alert(error.message);
+              deleteButton.disabled = false;
+              deleteButton.textContent = "حذف";
+            }
+          });
+
+          actions.appendChild(deleteButton);
+
+          card.append(header, location, addressLine, postalCode, actions);
           addressesList.appendChild(card);
         });
+
+        return true;
       } catch (error) {
         console.error("Customer addresses error:", error);
 
@@ -120,9 +252,154 @@
         errorMessage.textContent = "دریافت آدرس‌ها با مشکل مواجه شد.";
 
         addressesList.replaceChildren(errorMessage);
+
+        return false;
       }
     }
+    // عناصر فرم مدیریت آدرس
+    const addressDialog = document.getElementById("addressDialog");
+    const addressForm = document.getElementById("addressForm");
 
+    const addAddressButton = document.getElementById("addAddressButton");
+    const closeAddressDialog = document.getElementById("closeAddressDialog");
+    const cancelAddressForm = document.getElementById("cancelAddressForm");
+
+    const addressId = document.getElementById("addressId");
+    const addressTitle = document.getElementById("addressTitle");
+    const addressProvince = document.getElementById("addressProvince");
+    const addressCity = document.getElementById("addressCity");
+    const addressPostalCode = document.getElementById("addressPostalCode");
+    const addressLine = document.getElementById("addressLine");
+    const addressIsDefault = document.getElementById("addressIsDefault");
+
+    const addressFormError = document.getElementById("addressFormError");
+    const submitAddressForm = document.getElementById("submitAddressForm");
+
+    // نمایش خطای فرم
+    function showAddressFormError(message) {
+      addressFormError.textContent = message;
+      addressFormError.hidden = false;
+    }
+
+    // پاک کردن خطای فرم
+    function clearAddressFormError() {
+      addressFormError.textContent = "";
+      addressFormError.hidden = true;
+    }
+
+    // باز کردن فرم برای ثبت آدرس جدید
+    function openNewAddressDialog() {
+      addressForm.reset();
+      addressId.value = "";
+
+      clearAddressFormError();
+
+      document.getElementById("addressDialogTitle").textContent =
+        "ثبت آدرس جدید";
+
+      submitAddressForm.textContent = "ذخیره آدرس";
+
+      addressDialog.showModal();
+      addressTitle.focus();
+    }
+
+    // باز کردن فرم برای ویرایش آدرس
+    function openEditAddressDialog(address) {
+      addressForm.reset();
+      clearAddressFormError();
+
+      addressId.value = address.id;
+      addressTitle.value = address.title;
+      addressProvince.value = address.province;
+      addressCity.value = address.city;
+      addressPostalCode.value = address.postal_code;
+      addressLine.value = address.address_line;
+      addressIsDefault.checked = Number(address.is_default) === 1;
+
+      document.getElementById("addressDialogTitle").textContent = "ویرایش آدرس";
+
+      submitAddressForm.textContent = "ذخیره تغییرات";
+
+      addressDialog.showModal();
+      addressTitle.focus();
+    }
+
+    // بستن فرم و پاک کردن اطلاعات آن
+    function closeAddressForm() {
+      addressDialog.close();
+      addressForm.reset();
+      addressId.value = "";
+
+      clearAddressFormError();
+
+      submitAddressForm.textContent = "ذخیره آدرس";
+    }
+
+    // رویدادهای باز و بسته شدن فرم
+    addAddressButton.addEventListener("click", openNewAddressDialog);
+
+    closeAddressDialog.addEventListener("click", closeAddressForm);
+
+    cancelAddressForm.addEventListener("click", closeAddressForm);
+
+    // ثبت یا ویرایش آدرس
+    addressForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      clearAddressFormError();
+
+      const editingAddress = Boolean(addressId.value);
+
+      const payload = {
+        title: addressTitle.value.trim(),
+        province: addressProvince.value.trim(),
+        city: addressCity.value.trim(),
+        addressLine: addressLine.value.trim(),
+        postalCode: addressPostalCode.value.trim(),
+        isDefault: addressIsDefault.checked,
+      };
+
+      const url = editingAddress
+        ? `/api/customer/addresses/${addressId.value}`
+        : "/api/customer/addresses";
+
+      const method = editingAddress ? "PUT" : "POST";
+
+      submitAddressForm.disabled = true;
+      submitAddressForm.textContent = "در حال ذخیره...";
+
+      try {
+        const response = await fetch(url, {
+          method,
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "ذخیره آدرس با مشکل مواجه شد.");
+        }
+
+        // بستن فرم پس از موفقیت
+        closeAddressForm();
+
+        // دریافت دوباره آدرس‌ها برای نمایش اطلاعات جدید
+        await loadCustomerAddresses();
+      } catch (error) {
+        console.error("Save customer address error:", error);
+        showAddressFormError(error.message);
+      } finally {
+        submitAddressForm.disabled = false;
+
+        submitAddressForm.textContent = addressId.value
+          ? "ذخیره تغییرات"
+          : "ذخیره آدرس";
+      }
+    });
     // اجرای دریافت آدرس‌ها
     await loadCustomerAddresses();
 

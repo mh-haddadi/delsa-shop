@@ -36,6 +36,54 @@
 
     // نمایش شماره موبایل
     document.getElementById("profilePhone").textContent = user.phone;
+
+    // عناصر فرم ویرایش پروفایل
+    const profileDialog = document.getElementById("profileDialog");
+    const profileForm = document.getElementById("profileForm");
+
+    const editProfileButton = document.getElementById("editProfileButton");
+    const closeProfileDialogButton =
+      document.getElementById("closeProfileDialog");
+    const cancelProfileForm = document.getElementById("cancelProfileForm");
+
+    const profileNameInput = document.getElementById("profileNameInput");
+    const profileFormError = document.getElementById("profileFormError");
+
+    // پاک کردن خطای فرم
+    function clearProfileFormError() {
+      profileFormError.textContent = "";
+      profileFormError.hidden = true;
+    }
+
+    // باز کردن پنجره ویرایش پروفایل
+    function openProfileDialog() {
+      clearProfileFormError();
+
+      // قرار دادن نام فعلی کاربر داخل ورودی
+      profileNameInput.value = user.name;
+
+      profileDialog.showModal();
+      profileNameInput.focus();
+    }
+
+    // بستن پنجره و پاک کردن اطلاعات فرم
+    function closeProfileDialog() {
+      profileDialog.close();
+    }
+
+    // رویدادهای باز و بسته شدن پنجره
+    editProfileButton.addEventListener("click", openProfileDialog);
+
+    closeProfileDialogButton.addEventListener("click", closeProfileDialog);
+
+    cancelProfileForm.addEventListener("click", closeProfileDialog);
+
+    // پاک‌سازی فرم هنگام بسته شدن پنجره
+    profileDialog.addEventListener("close", () => {
+      profileForm.reset();
+      clearProfileFormError();
+    });
+
     // دریافت و نمایش آدرس‌های کاربر
     // دریافت و نمایش آدرس‌های کاربر
     async function loadCustomerAddresses() {

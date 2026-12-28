@@ -222,9 +222,81 @@
               <strong id="profilePhone">—</strong>
             </div>
 
-            <a href="#profile" class="account-panel-action"
-              >ویرایش اطلاعات <span>←</span></a
+            <button
+              type="button"
+              class="account-panel-action account-profile-edit-button"
+              id="editProfileButton"
             >
+              ویرایش اطلاعات <span>←</span>
+            </button>
+
+            <dialog
+              class="account-address-dialog"
+              id="profileDialog"
+              aria-labelledby="profileDialogTitle"
+            >
+              <div class="account-address-dialog-header">
+                <h3 id="profileDialogTitle">ویرایش اطلاعات حساب</h3>
+
+                <button
+                  class="account-address-close"
+                  id="closeProfileDialog"
+                  type="button"
+                  aria-label="بستن پنجره"
+                >
+                  ×
+                </button>
+              </div>
+
+              <form id="profileForm">
+                <div class="account-address-form-grid">
+                  <label class="account-address-field account-address-full">
+                    نام و نام خانوادگی
+
+                    <input
+                      type="text"
+                      id="profileNameInput"
+                      minlength="3"
+                      maxlength="100"
+                      autocomplete="name"
+                      placeholder="نام و نام خانوادگی"
+                      required
+                    />
+                  </label>
+                </div>
+
+                <p
+                  id="profileFormError"
+                  class="account-address-error"
+                  role="alert"
+                  aria-live="polite"
+                  hidden
+                ></p>
+
+                <p class="account-profile-note">
+                  برای تغییر شماره موبایل، ابتدا باید مالکیت شماره جدید تأیید
+                  شود.
+                </p>
+
+                <div class="account-address-form-actions">
+                  <button
+                    class="account-address-cancel"
+                    id="cancelProfileForm"
+                    type="button"
+                  >
+                    انصراف
+                  </button>
+
+                  <button
+                    class="account-primary-button"
+                    id="submitProfileForm"
+                    type="submit"
+                  >
+                    ذخیره تغییرات
+                  </button>
+                </div>
+              </form>
+            </dialog>
           </section>
 
           <section class="account-panel" id="addresses">

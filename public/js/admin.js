@@ -491,3 +491,38 @@ addProductForm.addEventListener('submit', async (event) => {
     alert(error.message || 'خطا در ثبت محصول');
   }
 });
+
+// =========================
+// خروج مدیر از حساب کاربری
+// =========================
+
+const adminLogoutButton = document.getElementById('adminLogoutButton');
+const adminLogoutText = document.getElementById('adminLogoutText');
+
+adminLogoutButton.addEventListener('click', async () => {
+  adminLogoutButton.disabled = true;
+  adminLogoutText.textContent = 'در حال خروج...';
+
+  try {
+    const response = await fetch('/api/auth/logout', {
+      method: 'POST',
+      credentials: 'include'
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'خروج از حساب ناموفق بود');
+    }
+
+    window.location.replace('./login.html');
+
+  } catch (error) {
+    console.error('Admin logout error:', error);
+
+    alert(error.message || 'خطا در خروج از حساب');
+
+    adminLogoutButton.disabled = false;
+    adminLogoutText.textContent = 'خروج از حساب کاربری';
+  }
+});

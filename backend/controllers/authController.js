@@ -207,9 +207,63 @@ const me = async (req, res) => {
   }
 };
 
+// ویرایش اطلاعات پروفایل کاربر
+const updateProfile = async (req, res) => {
+  try {
+    const { name } = req.body;
+
+    // بررسی معتبر بودن نوع ورودی
+    if (typeof name !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'لطفاً نام معتبری وارد کنید.'
+      });
+    }
+
+    // حذف فاصله‌های اضافی ابتدا و انتهای نام
+    const cleanName = name.trim();
+
+    // اعتبارسنجی طول نام
+    if (cleanName.length < 3 || cleanName.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: 'نام باید بین ۳ تا ۱۰۰ کاراکتر باشد.'
+      });
+    }
+
+    // به‌روزرسانی نام کاربر واردشده
+    const updatedUser = await authModel.updateUserName(
+      req.user.id,
+      cleanName
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        success: false,
+        message: 'کاربر پیدا نشد.'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'نام شما با موفقیت به‌روزرسانی شد.',
+      user: updatedUser
+    });
+
+  } catch (error) {
+    console.error('Update profile error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'خطایی در ویرایش اطلاعات پروفایل رخ داد.'
+    });
+  }
+};
+
 module.exports = {
   register,
   login,
   logout,
-  me
+  me,
+  updateProfile
 };

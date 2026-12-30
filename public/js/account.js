@@ -84,6 +84,63 @@
       clearProfileFormError();
     });
 
+    // ارسال فرم ویرایش پروفایل
+    profileForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const cleanName = profileNameInput.value.trim();
+
+      // اعتبارسنجی اولیه نام
+      if (cleanName.length < 3 || cleanName.length > 100) {
+        profileFormError.textContent = "نام باید بین ۳ تا ۱۰۰ کاراکتر باشد.";
+
+        profileFormError.hidden = false;
+        return;
+      }
+
+      const submitButton = document.getElementById("submitProfileForm");
+
+      try {
+        // نمایش وضعیت در حال ذخیره
+        submitButton.disabled = true;
+        submitButton.textContent = "در حال ذخیره...";
+
+        const response = await fetch("/api/auth/profile", {
+          method: "PATCH",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: cleanName,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "ویرایش اطلاعات انجام نشد.");
+        }
+
+        // به‌روزرسانی اطلاعات کاربر در صفحه
+        user.name = data.user.name;
+
+        document.getElementById("profileName").textContent = user.name;
+        document.getElementById("accountUserName").textContent = user.name;
+
+        // بستن پنجره ویرایش
+        closeProfileDialog();
+      } catch (error) {
+        profileFormError.textContent =
+          error.message || "خطایی در ارتباط با سرور رخ داد.";
+
+        profileFormError.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "ذخیره تغییرات";
+      }
+    });
+
     // دریافت و نمایش آدرس‌های کاربر
     // دریافت و نمایش آدرس‌های کاربر
     async function loadCustomerAddresses() {

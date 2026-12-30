@@ -36,8 +36,19 @@ const getUserById = async (id) => {
   return users[0] || null;
 };
 
+// ویرایش نام کاربر
+const updateUserName = async (id, name) => {
+  await db.query(
+    'UPDATE users SET name = ? WHERE id = ?',
+    [name, id]
+  );
+
+  return getUserById(id);
+};
+
 module.exports = {
   getUserByPhone,
   createUser,
-  getUserById
+  getUserById,
+  updateUserName
 };

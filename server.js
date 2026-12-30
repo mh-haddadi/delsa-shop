@@ -6,10 +6,22 @@ const db = require('./backend/config/db');
 const productRoutes = require('./backend/routes/productRoutes');
 const authRoutes = require('./backend/routes/authRoutes');
 const customerRoutes = require('./backend/routes/customerRoutes');
+const adminPageMiddleware = require('./backend/middleware/adminPageMiddleware');
 
 const app = express();
 app.use(cookieParser());
 app.use(express.json());
+
+// محافظت از صفحه داشبورد مدیریت
+app.get(
+  '/dashboard.html',
+  adminPageMiddleware,
+  (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
+  }
+);
+
+// ارائه فایل‌های عمومی سایت
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);

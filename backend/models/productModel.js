@@ -16,6 +16,7 @@ const getActiveProducts = async () => {
     JOIN categories AS c
       ON p.category_id = c.id
     WHERE p.is_active = TRUE
+    AND c.is_active = TRUE
     ORDER BY p.created_at DESC
   `);
 

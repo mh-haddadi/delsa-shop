@@ -7,6 +7,7 @@ const productRoutes = require('./backend/routes/productRoutes');
 const authRoutes = require('./backend/routes/authRoutes');
 const customerRoutes = require('./backend/routes/customerRoutes');
 const adminPageMiddleware = require('./backend/middleware/adminPageMiddleware');
+const categoryRoutes = require('./backend/routes/categoryRoutes');
 
 const app = express();
 app.use(cookieParser());
@@ -26,6 +27,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/customer', customerRoutes);
+app.use('/api/categories', categoryRoutes);
 
 app.get('/' , (req,res) => {
   res.sendFile(path.join(__dirname, 'public', 'landing.html'))

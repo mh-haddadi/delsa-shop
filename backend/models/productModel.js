@@ -41,7 +41,9 @@ const getProductById = async (id) => {
       FROM products AS p
       JOIN categories AS c
         ON p.category_id = c.id
-      WHERE p.id = ? AND p.is_active = TRUE
+      WHERE p.id = ?
+      AND p.is_active = TRUE
+      AND c.is_active = TRUE
     `,
     [id],
   );

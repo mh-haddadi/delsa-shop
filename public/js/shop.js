@@ -4,7 +4,7 @@ const norm = s => String(s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 const S = {
   q: '',
   cat: new URLSearchParams(location.search).get('cat') || 'all',
-  sort: 'sales'
+  sort: 'newest'
 };
 
 let all = [];
@@ -13,7 +13,7 @@ let categories = [];
 const $ = id => document.getElementById(id);
 
 const SORTS = {
-  sales: (a, b) => b.sales - a.sales,
+  newest: (a, b) => b.created_at - a.created_at,
   cheap: (a, b) => a.price - b.price,
   pricey: (a, b) => b.price - a.price
 };

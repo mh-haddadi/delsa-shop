@@ -1716,3 +1716,24 @@ body.dark .account-address-postal {
 :root[data-theme="dark"] .account-profile-note::before {
   color: #f2c45c;
 }
+
+/* دکمه خروج از حساب کاربری */
+.account-logout-link {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.account-logout-link:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.account-logout-link:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

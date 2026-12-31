@@ -27,6 +27,37 @@
     // دریافت اطلاعات کاربر
     const user = data.user;
 
+    // خروج از حساب کاربری
+    const logoutButton = document.getElementById("accountLogoutButton");
+    const logoutButtonText = document.getElementById("accountLogoutText");
+
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+      logoutButtonText.textContent = "در حال خروج...";
+
+      try {
+        const response = await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "include",
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "خروج از حساب انجام نشد.");
+        }
+
+        window.location.replace("./login.html");
+      } catch (error) {
+        console.error("Logout error:", error);
+
+        alert(error.message || "خطا در ارتباط با سرور");
+
+        logoutButton.disabled = false;
+        logoutButtonText.textContent = "خروج از حساب";
+      }
+    });
+
     // نمایش نام در منوی کناری
     document.getElementById("accountUserName").textContent =
       `سلام، ${user.name}`;

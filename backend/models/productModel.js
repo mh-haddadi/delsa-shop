@@ -1,5 +1,4 @@
-
-const db = require('../config/db');
+const db = require("../config/db");
 
 // دریافت محصولات فعال
 const getActiveProducts = async () => {
@@ -42,24 +41,15 @@ const getProductById = async (id) => {
         ON p.category_id = c.id
       WHERE p.id = ? AND p.is_active = TRUE
     `,
-    [id]
+    [id],
   );
 
   return products[0] || null;
 };
 
-
 // ثبت محصول جدید
 const createProduct = async (product) => {
-  const {
-    category_id,
-    name,
-    slug,
-    description,
-    price,
-    stock,
-    image
-  } = product;
+  const { category_id, name, slug, description, price, stock, image } = product;
 
   const [result] = await db.query(
     `
@@ -74,15 +64,7 @@ const createProduct = async (product) => {
       )
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `,
-    [
-      category_id,
-      name,
-      slug,
-      description,
-      price,
-      stock,
-      image
-    ]
+    [category_id, name, slug, description, price, stock, image],
   );
 
   return result.insertId;
@@ -90,15 +72,7 @@ const createProduct = async (product) => {
 
 // ویرایش اطلاعات محصول
 const updateProduct = async (id, product) => {
-  const {
-    category_id,
-    name,
-    slug,
-    description,
-    price,
-    stock,
-    image
-  } = product;
+  const { category_id, name, slug, description, price, stock, image } = product;
 
   const [result] = await db.query(
     `
@@ -113,21 +87,25 @@ const updateProduct = async (id, product) => {
         image = ?
       WHERE id = ? AND is_active = TRUE
     `,
-    [
-      category_id,
-      name,
-      slug,
-      description,
-      price,
-      stock,
-      image,
-      id
-    ]
+    [category_id, name, slug, description, price, stock, image, id],
   );
+
+  // اگر هیچ سطری تغییر نکرد، بررسی می‌کنیم محصول وجود دارد یا نه
+  if (result.affectedRows === 0) {
+    const [products] = await db.query(
+      `
+      SELECT id
+      FROM products
+      WHERE id = ? AND is_active = TRUE
+    `,
+      [id],
+    );
+
+    return products.length > 0 ? 1 : 0;
+  }
 
   return result.affectedRows;
 };
-
 
 // حذف محصول (غیرفعال‌سازی)
 const deleteProduct = async (id) => {
@@ -137,17 +115,16 @@ const deleteProduct = async (id) => {
       SET is_active = FALSE
       WHERE id = ? AND is_active = TRUE
     `,
-    [id]
+    [id],
   );
 
   return result.affectedRows;
 };
-
 
 module.exports = {
   getActiveProducts,
   getProductById,
   createProduct,
   updateProduct,
-  deleteProduct
+  deleteProduct,
 };
